@@ -107,9 +107,10 @@ function station(svc) {
     out.push(S(k.cylinder(0, -57, 7.5, 0, 30, P, 30), { tone: "hi", crease: "none" }));
     out.push(S(sphereOf([0, -57, 30], 7.5, P), { tone: "hi", crease: "lo" }));
     out.push(S(k.slabOf({ x: -4, y: -50.4, w: 8, d: 1, r: 0.4 }, 23, 2, P, 2), { tone: "mid", crease: "none" }));
-    // The name plate: "CORREO" is longer than "EMAIL", so the Spanish plate is wider (the page shows one).
+    // The name plate, as wide as its word at 9 px (a little wider than the box): "CORREO" is longer than "EMAIL", so the
+    // Spanish plate is wider (the page shows one).
     const plateOf = (w) => S(k.slabOf({ x: -w / 2, y: -50.2, w, d: 1, r: 0.3 }, 12, 6, P, 2), { tone: "mid", crease: "none" });
-    out.push(`<g data-l="en">${plateOf(12)}</g><g data-l="es">${plateOf(15)}</g>`);
+    out.push(`<g data-l="en">${plateOf(17)}</g><g data-l="es">${plateOf(20)}</g>`);
     out.push(rawText(0, -49.2, 13.6, LABELS[svc], { size: 3.4, tone: "hi", anchor: "middle" }));
     out.push(`<g data-letter style="display:none">${S(k.slabOf({ x: -3.2, y: -50.6, w: 6.4, d: 0.6, r: 0.2 }, 25, 5, P, 1), { tone: "hi", crease: "lo", lit: false })}</g>`);
   }

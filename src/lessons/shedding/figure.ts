@@ -102,7 +102,7 @@ function chart() {
   out.push(L(grid.join(""), { tone: "faint" }));
   out.push(L(seg([PLOT.x0, y, PLOT.z0], [PLOT.x1, y, PLOT.z0]) + seg([PLOT.x0, y, PLOT.z0], [PLOT.x0, y, PLOT.z1]), { tone: "lo" }));
   for (const v of [0, 60, 120]) out.push(word(PLOT.x0 - 1.2, y, PLOT.z0 + ((PLOT.z1 - PLOT.z0) * v) / PLOT.max - 0.9, String(v), 2.2, { anchor: "end", tone: "lo" }));
-  out.push(word(PLOT.x1 + 2, y, PLOT.z1 + 2.8, t("PER MIN, LAST 60 s", "POR MIN, ÚLT. 60 s"), 2.6, { anchor: "end", tone: "lo" }));
+  out.push(word(PLOT.x1 + 2, y, PLOT.z1 + 4.2, t("PER MIN, LAST 60 s", "POR MIN, ÚLT. 60 s"), 2.6, { anchor: "end", tone: "lo" }));
   out.push(`<path class="sh-pen" data-pen="cooked" d=""/>`, `<path class="sh-pen" data-pen="good" d=""/>`);
   // the legend: a sample of each pen and its name, one under the other (the numbers are in the stats strip)
   [["cooked", 9.2, t("COOKED", "COCINADOS")], ["good", 3.4, t("IN TIME", "A TIEMPO")]].forEach(([key, lz, label]) => {

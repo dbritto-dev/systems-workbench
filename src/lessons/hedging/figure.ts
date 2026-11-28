@@ -67,8 +67,8 @@ function pass(mark) {
   out.push(`<path data-mark class="iso-line" data-tone="lit" data-free="end" d="${markPath(mark)}"/>`);
   out.push(S(k.slabOf(TRAY, PASS_H, 1.2, P, 3, 0.3), { tone: "hi", crease: "lo" }));
   out.push(L(k.planOutline(k.insetPlan(TRAY, 1.4), PASS_H + 1.2, P, 3), { tone: "faint" }));
-  // The pass's face toward the rails.
-  out.push(text(PASS.x + PASS.w, -10, 3.6, t("PASS", "PASE"), { face: "x", size: 3.6, tone: "mid", anchor: "middle" }));
+  // The pass's face toward the rails, between the posts of the second and third rails (one stands in front of y −10).
+  out.push(text(PASS.x + PASS.w, -23.5, 3.6, t("PASS", "PASE"), { face: "x", size: 3.6, tone: "mid", anchor: "middle" }));
   return out.join("");
 }
 // The hedge mark on the timer dial: a lit tick at `ms`.

@@ -90,8 +90,9 @@ export default function mount({ P, G }, root) {
       out.push(S(cylinder(s.x, G.SLOT_Y, s.r, G.SHELF_TOP, h, P, 36, 0.2), { tone: "hi", crease: "lo", lit: j === active }));
       out.push(S(cylinder(s.x, G.SLOT_Y, Math.min(1.3, s.r * 0.45), G.SHELF_TOP + h, 1.6, P, 16), { tone: "mid", crease: "none" }));
       const size = Math.max(1.5, Math.min(3, (s.w - 2) / (s.term.length * 0.62)));
-      out.push(text([s.x, G.SHELF_FRONT, 5.4], s.term, size, "hi"));
-      out.push(text([s.x, G.SHELF_FRONT, 1.7], "idf " + s.idf.toFixed(2), Math.min(2.1, size), "mid"));
+      // two lines on the 10-tall shelf front: the term (room under it for a descender), then its idf
+      out.push(text([s.x, G.SHELF_FRONT, 6.2], s.term, size, "hi"));
+      out.push(text([s.x, G.SHELF_FRONT, 1.2], "idf " + s.idf.toFixed(2), Math.min(2.1, size), "mid"));
       if (j > 0) out.push(L(segment([s.x - s.w / 2, G.SHELF_FRONT, 1], [s.x - s.w / 2, G.SHELF_FRONT, G.SHELF_TOP - 1], P), { tone: "faint" }));
     });
     weightsEl.innerHTML = out.join("");

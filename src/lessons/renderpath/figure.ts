@@ -98,9 +98,10 @@ function tape() {
   // the head/body divider
   const dx = slotX(4) - 14.5;
   out.push(L(k.lineOnTop([dx, TAG_Y - 0.6], [dx, TAG_Y + PLAQUE.d + 0.6], TAPE.h + 0.4, P), { tone: "lo" }));
-  const front = TAPE.y + TAPE.d;
-  out.push(text(slotX(0) - 2, front, 2.4, "<HEAD>", 2.4));
-  out.push(text(slotX(4) - 2, front, 2.4, "<BODY>", 2.4));
+  // the section names on the strip's top, in the margin behind the first row (its front face is behind the console)
+  const yb = TAPE.y + 4.2;
+  out.push(faceText(P, [slotX(0) - PLAQUE.w / 2, yb, TAPE.h], "<HEAD>", { face: "top", size: 2.4, tone: "mid" }));
+  out.push(faceText(P, [dx + 2, yb, TAPE.h], "<BODY>", { face: "top", size: 2.4, tone: "mid" }));
   return out.join("");
 }
 // A tag on the strip: a plaque with one <text> the live code fills in (its words depend on the settings).

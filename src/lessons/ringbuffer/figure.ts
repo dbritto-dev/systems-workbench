@@ -186,9 +186,9 @@ function consoleBox() {
   const out = [S(k.slabOf(CONSOLE, 0, CONSOLE_H, P, 3, 0.5), { tone: "mid" })];
   const front = CONSOLE.y + CONSOLE.d;
   out.push(digitCounter(P, { x: CONSOLE.x + 4, y: front, z: 1.8, count: 2, w: 4.2, h: 5.2, gap: 0.6, pad: 1, name: "fill" }));
-  out.push(label(CONSOLE.x + 16.2, front, 3, t("IN USE /16", "OCUPADOS /16"), 2.3));
-  out.push(digitCounter(P, { x: CONSOLE.x + 36, y: front, z: 1.8, count: 3, w: 4.2, h: 5.2, gap: 0.6, pad: 1, name: "lag" }));
-  out.push(label(CONSOLE.x + 53.2, front, 3, t("LAG", "RETRASO"), 2.3));
+  out.push(label(CONSOLE.x + 16.2, front, 3, t("IN USE /16", "EN USO /16"), 2.3));
+  out.push(digitCounter(P, { x: CONSOLE.x + 41, y: front, z: 1.8, count: 3, w: 4.2, h: 5.2, gap: 0.6, pad: 1, name: "lag" }));
+  out.push(label(CONSOLE.x + 58.2, front, 3, t("LAG", "RETRASO"), 2.3));
   // the policy plate on top, one drawing per policy
   const pl = { x: CONSOLE.x + 4, y: CONSOLE.y + 3.5, w: 60, d: 8 };
   out.push(`<g data-policy-plate>${Object.entries(POLICIES).map(([key, text]) => `<g data-policy="${key}"${key === "overwrite" ? "" : ' style="display:none"'}>${plaque(P, { ...pl, z: CONSOLE_H, text, size: 3 })}</g>`).join("")}</g>`);

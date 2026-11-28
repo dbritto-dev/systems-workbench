@@ -3,10 +3,10 @@
 // For each lesson, in English and Spanish at 1100 px: every drawn <text> in the figure as the box its capitals and
 // digits fill (from the baseline up 0.72 em, down 0.04 em, along the text's own baseline, so a turned caption is a
 // turned box), and every pair of boxes that overlap by more than GAP px (default 0.5; GAP=-1.5 also lists words less
-// than 1.5 px apart, which takes in the two lines of most two-line captions). Not counted: a text mostly hidden behind
-// a solid drawn after it, and words on things the live code has moved (in a group whose transform isn't the
-// identity), which pass each other on purpose. The figure is checked a moment after it first draws. Exits 1 if any
-// lesson has a pair.
+// than 1.5 px apart, which takes in the two lines of most two-line captions), and every word partly covered by a solid
+// drawn after it ("cut"). Not counted: a word wholly hidden behind a solid, and words on things the live code has moved
+// (in a group whose transform isn't the identity), which pass each other on purpose. The figure is checked a moment after it first draws. Exits 1 if any
+// lesson has a pair; a cut word is listed but doesn't fail (a moving part passing in front of a word is one: look).
 const GAP = Number(process.env.GAP ?? 0.5);
 
 /** In the page: the overlapping pairs of words in the machine, as "a × b (n px)". */
@@ -20,7 +20,7 @@ function inPage(gap) {
   // pile up and pass each other on purpose, so only the words fixed to the machine are checked.
   const moved = (e) => { const m = e.transform?.baseVal.consolidate()?.matrix; return !!m && (Math.abs(m.e) > 0.01 || Math.abs(m.f) > 0.01 || Math.abs(m.a - 1) > 0.001 || Math.abs(m.d - 1) > 0.001); };
   const moving = (el) => { for (let e = el.parentElement; e && e !== svg; e = e.parentElement) if (moved(e)) return true; return false; };
-  const boxes = [];
+  const boxes = [], cut = [];
   for (const t of svg.querySelectorAll("text")) {
     const s = (t.textContent || "").trim();
     if (!s || !drawn(t) || faded(t) || moving(t)) continue;
@@ -28,17 +28,22 @@ function inPage(gap) {
     if (!m || !bb.width) continue;
     const fs = parseFloat(t.getAttribute("font-size")) || parseFloat(getComputedStyle(t).fontSize);
     const base = t.y.baseVal.length ? t.y.baseVal[0].value : 0;
-    const quad = [[bb.x, base - 0.72 * fs], [bb.x + bb.width, base - 0.72 * fs], [bb.x + bb.width, base + 0.04 * fs], [bb.x, base + 0.04 * fs]]
+    // descenders (g, j, p, q, y, the underscore, commas) reach about 0.22 em below the baseline
+    const below = /[gjpqy_,;()]/.test(s) ? 0.22 : 0.04;
+    const quad = [[bb.x, base - 0.72 * fs], [bb.x + bb.width, base - 0.72 * fs], [bb.x + bb.width, base + below * fs], [bb.x, base + below * fs]]
       .map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
-    // Hidden behind something drawn after it? Sample the box; covered at two of five places means it is mostly out of sight.
+    // Covered by something drawn after it? Sample the box on a 6 × 3 grid: all covered, it is meant to be out of sight;
+    // some covered, the word is cut by a part in front of it.
     const at = (u, v) => { const [a, b, , d] = quad; return [a[0] + (b[0] - a[0]) * u + (d[0] - a[0]) * v, a[1] + (b[1] - a[1]) * u + (d[1] - a[1]) * v]; };
-    let covered = 0;
-    const samples = [[0.5, 0.5], [0.2, 0.3], [0.8, 0.3], [0.2, 0.7], [0.8, 0.7]];
-    for (const [u, v] of samples) {
+    let covered = 0, n = 0;
+    for (const u of [0.08, 0.25, 0.42, 0.58, 0.75, 0.92]) for (const v of [0.25, 0.5, 0.75]) {
+      n++;
       const [x, y] = at(u, v);
       if (document.elementsFromPoint(x, y).some((e) => e !== t && opaque(e) && svg.contains(e) && t.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING && !(t.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_CONTAINED_BY))) covered++;
     }
-    if (covered >= 2) continue;
+    if (covered === n) continue;
+    if (covered >= 2) cut.push(`${s} (cut: ${Math.round((100 * covered) / n)}% covered)`);
+    if (covered * 2 >= n) continue;
     boxes.push({ s, quad });
   }
   // Separating axes: how far two convex quads overlap (negative: the gap between them).
@@ -59,7 +64,7 @@ function inPage(gap) {
     const d = depth(boxes[i].quad, boxes[j].quad);
     if (d > gap) out.add(`${boxes[i].s} × ${boxes[j].s} (${d.toFixed(1)} px)`);
   }
-  return [...out];
+  return [...out, ...cut];
 }
 
 module.exports = { inPage, GAP };
@@ -83,8 +88,9 @@ if (require.main === module) {
         await page.waitForTimeout(1500);
         for (const pair of await page.evaluate(inPage, GAP)) found.push(`${lang ? "es" : "en"}  ${pair}`);
       }
-      if (found.length) failed++;
-      console.log(`${found.length ? "✗" : "✓"} ${l.slug}${found.length ? "\n    " + found.join("\n    ") : ""}`);
+      const pairs = found.filter((f) => !f.includes("(cut: "));
+      if (pairs.length) failed++;
+      console.log(`${pairs.length ? "✗" : found.length ? "·" : "✓"} ${l.slug}${found.length ? "\n    " + found.join("\n    ") : ""}`);
     }
     await browser.close();
     console.log(failed ? `\n${failed} lesson(s) with words running into each other` : "\nno words run into each other");

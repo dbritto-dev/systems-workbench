@@ -136,9 +136,9 @@ function console_() {
   out.push(L(k.planOutline(k.insetPlan(CON, 2.4), CON_H, P), { tone: "faint" }));
   const front = CON.y + CON.d;
   out.push(digitCounter(P, { x: CON.x + 3.4, y: front, z: 3, count: 4, w: 4, h: 5.4, gap: 0.6, pad: 1, name: "blank" }));
-  out.push(text(CON.x + 25, front, 4.6, t("BLANK", "EN BLANCO"), 2.4));
-  out.push(digitCounter(P, { x: CON.x + 45, y: front, z: 3, count: 3, w: 4, h: 5.4, gap: 0.6, pad: 1, name: "jumps" }));
-  out.push(text(CON.x + 61.5, front, 4.6, t("JUMPS", "SALTOS"), 2.4));
+  out.push(text(CON.x + 24.2, front, 4.6, t("BLANK", "EN BLANCO"), 2.4));
+  out.push(digitCounter(P, { x: CON.x + 46.4, y: front, z: 3, count: 3, w: 4, h: 5.4, gap: 0.6, pad: 1, name: "jumps" }));
+  out.push(text(CON.x + 62.9, front, 4.6, t("JUMPS", "SALTOS"), 2.4));
   const side = CON.x + CON.w;
   out.push(meter(P, { x: side, y: CON.y + CON.d - 8, z: 1.6, r: 6, face: "x", ticks: 10, zone: 0.8, name: "main" }));
   out.push(faceText(P, [side, CON.y + CON.d - 15, 7], t("MAIN", "HILO"), { face: "x", size: 2.2, tone: "mid" }));

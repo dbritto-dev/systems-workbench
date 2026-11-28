@@ -27,16 +27,17 @@ export const BLOCK = { y0: -18.5, y1: -9 };
 export const HEIGHTS = { task: 8, input: 6.4, js: 5, style: 3, layout: 4, paint: 2.2 };
 export const CARD = { y: -3, w: 3.6, h: 6.4 };
 export const DRUM = { x: 71, y: -10, r: 8 };
-// Wide enough for the stage names at 9 px (ENTRADA, PINTADO) under lamps 18 apart.
+// Wide enough for the stage names at 9 px (ENTRADA, PINTADO) under lamps about 18 apart; the row starts far enough
+// left that PINTADO ends before the NOW gantry's beam passes in front of the bench.
 const BENCH = { x: -66, y: -53, w: 110, d: 11, r: 1.2, h: 11 };
-export const LAMP_X = [0, 1, 2, 3, 4, 5].map((i) => -56 + 18.4 * i);
+export const LAMP_X = [0, 1, 2, 3, 4, 5].map((i) => -59 + 17.8 * i);
 const WORKER = [67, -33];
 const CABINET = { x: 82, y: -58, w: 44, d: 24, r: 1.5, h: 13 };
 const SCREEN = { x: 85, y: -60, w: 38, d: 4, r: 0.8, z0: 13, z1: 42 };
 export const TRACK = { x0: 91, x1: 117, y: SCREEN.y + SCREEN.d, z: 28 };
 export const BALL_R = 2.4;
 export const BUTTON = { x: 99, y: 31 };
-const GAUGE = { x: 109, y: 22, w: 23, d: 10, h: 14 };
+const GAUGE = { x: 112, y: 22, w: 23, d: 10, h: 14 };
 const STAGE_WORDS = [t("TASK", "TAREA"), t("INPUT", "ENTRADA"), "JS", t("STYLE", "ESTILO"), "LAYOUT", t("PAINT", "PINTADO")];
 
 export const P = k.fitProjection(
@@ -103,7 +104,10 @@ function gantry() {
 // The vsync drum that drives the belt: a dial whose needle turns once per frame, and a plaque with the rate.
 function drum() {
   const out = [dial(P, { x: DRUM.x, y: DRUM.y, z: 0, r: DRUM.r, h: BELT.z + 1, ticks: 40, every: 5, name: "vsync", label: "VSYNC" })];
-  const hz = (n, ms) => plaque(P, { x: DRUM.x - 18, y: 4, z: 0, w: 40, d: 7, text: n + " Hz · " + ms + " ms", size: 2.7 });
+  // the rate on two lines, on a plaque just past the belt's head (clear of the click gauge and the bars in the lane)
+  const hz = (n, ms) => plaque(P, { x: NOW_X + 3, y: 2, z: 0, w: 20, d: 12 })
+    + faceText(P, [NOW_X + 13, 7.2, 0.8], n + " Hz", { face: "top", size: 2.7, tone: "hi", anchor: "middle" })
+    + faceText(P, [NOW_X + 13, 12, 0.8], ms + " ms", { face: "top", size: 2.7, tone: "hi", anchor: "middle" });
   out.push(variants("hz", { "60": hz(60, "16.7"), "120": hz(120, "8.3") }, "60"));
   return out.join("");
 }
@@ -120,7 +124,7 @@ function bench() {
   // the frame's stages, JS to paint, bracketed under their lamps
   out.push(L(k.segment([LAMP_X[2] - 5, front, 4.6], [LAMP_X[5] + 5, front, 4.6], P), { tone: "lo" }));
   out.push(text((LAMP_X[2] + LAMP_X[5]) / 2, front, 1.6, t("ONE FRAME", "UN CUADRO"), 2.6, { anchor: "middle", tone: "lo" }));
-  out.push(text((LAMP_X[0] + LAMP_X[1]) / 2, front, 1.6, t("MAIN THREAD", "HILO PRINCIPAL"), 2.6, { anchor: "middle", tone: "lo" }));
+  out.push(text(BENCH.x + 1.2, front, 1.6, t("MAIN THREAD", "HILO PRINCIPAL"), 2.6, { tone: "lo" }));
   return out.join("");
 }
 

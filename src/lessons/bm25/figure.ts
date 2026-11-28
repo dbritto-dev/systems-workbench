@@ -30,7 +30,7 @@ export const ASSAYER_Y = SHELF.y - 8;
 
 // the query board (back right)
 const BOARD = { x: 22, y: -72, w: 104, d: 2, r: 0.4 };
-const BOARD_Z = 7, BOARD_H = 24;
+const BOARD_Z = 7, BOARD_H = 32;
 
 // the scales (front row), best first from the left
 export const BASE_X = [-128, -76, -24, 28, 80];
@@ -51,6 +51,8 @@ export const P = k.fitProjection(
 
 const { S, L } = shorthand(P);
 const label = (x, y, z, text, size = 2.4, extra = {}) => faceText(P, [x, y, z], text, { size, tone: "mid", ...extra });
+// the size a word on the board's face comes out at once raised to the 9 px floor
+const shown = (size) => +k.textFloor(faceText(P, [0, 0, 0], "x", { size }), WIDTH).match(/font-size="([\d.]+)"/)[1];
 
 function plate() {
   return basePlate(P, PLATE, { height: PLATE_H, foot: FOOT_H })
@@ -76,11 +78,16 @@ function board() {
   out.push(S(k.slabOf(BOARD, BOARD_Z, BOARD_H, P, 2, 0.3), { tone: "hi", crease: "lo" }));
   const fy = BOARD.y + BOARD.d;
   out.push(L(k.pathOf([[BOARD.x + 3, BOARD_Z + 3], [BOARD.x + BOARD.w - 3, BOARD_Z + 3], [BOARD.x + BOARD.w - 3, BOARD_Z + BOARD_H - 3], [BOARD.x + 3, BOARD_Z + BOARD_H - 3]].map(([x, z]) => k.iso([x, fy, z], P)), true), { tone: "faint" }));
-  // four lines at 9 px: the word QUERY, the query, the corpus, the BM25 settings
-  out.push(label(BOARD.x + 6, fy, BOARD_Z + 16.8, t("QUERY", "CONSULTA"), 2.4));
-  out.push(faceText(P, [BOARD.x + 6, fy, BOARD_Z + 11.8], "", { size: 4.4, tone: "hi", attr: "data-query" }));
-  out.push(faceText(P, [BOARD.x + 6, fy, BOARD_Z + 7.6], "", { size: 2, tone: "mid", attr: "data-corpus" }));
-  out.push(faceText(P, [BOARD.x + 6, fy, BOARD_Z + 3.6], "", { size: 2, tone: "mid", attr: "data-params" }));
+  // four lines: the word QUERY, the query, the corpus, the BM25 settings. The 9 px floor makes the small ones larger
+  // than drawn, so each line is spaced by the size it comes out at, from the top of the panel down.
+  const lines = [[t("QUERY", "CONSULTA"), 2.4, "mid", ""], ["", 4.4, "hi", "data-query"], ["", 2, "mid", "data-corpus"], ["", 2, "mid", "data-params"]];
+  let z = BOARD_Z + BOARD_H - 3.2;
+  for (const [text, size, tone, attr] of lines) {
+    const fs = shown(size);
+    z -= 0.74 * fs;
+    out.push(faceText(P, [BOARD.x + 6, fy, z], text, { size, tone, attr }));
+    z -= 0.72 * fs;
+  }
   return out.join("");
 }
 

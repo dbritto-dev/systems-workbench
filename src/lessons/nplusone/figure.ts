@@ -38,7 +38,7 @@ export const CRATE_LEVELS = [[1e4, "10 KB"], [1e5, "100 KB"], [1e6, "1 MB"]];
 // Counters on the table's front face.
 const PROUD = 1.2;
 export const COUNTERS = {
-  trips: { x: 104.6, y: FRONT + PROUD, z: 12.6, w: 4.8, h: 6.6, gap: 0.8, count: 4, size: "m" },
+  trips: { x: 107, y: FRONT + PROUD, z: 12.6, w: 4.8, h: 6.6, gap: 0.8, count: 4, size: "m" },
   ms: { x: 99, y: FRONT + PROUD, z: 3, w: 4.8, h: 6.6, gap: 0.8, count: 5, size: "m" },
 };
 

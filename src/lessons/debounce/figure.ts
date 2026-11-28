@@ -59,7 +59,8 @@ const STAND = { x: 30, y: -24, w: 72, d: 16, r: 2 };
 const PANEL = { x: 33, y: -18, w: 66, d: 3, r: 0.6 };
 const PANEL_Z = [2, 38];
 export const SCREEN_FACE = PANEL.y + PANEL.d;   // 1
-export const FIELDS = { typed: { x0: 37, x1: 95, z0: 25, z1: 32 }, shown: { x0: 37, x1: 95, z0: 12.5, z1: 19.5 } };
+// Each field with its name a line above it (9 px capitals, 3.2 tall), 2 apart, and the stale counter's line under them.
+export const FIELDS = { typed: { x0: 37, x1: 95, z0: 26.2, z1: 32.6 }, shown: { x0: 37, x1: 95, z0: 13.6, z1: 20 } };
 export const LAMP = { x: 91, y: PANEL.y + 1.5, z: PANEL_Z[1] };
 
 // The wire from the server desk down to the screen (answers ride down it).
@@ -77,7 +78,7 @@ export const COUNTERS = {
   keys: { x: KEYS_BOX.x + 2.6, y: KEYS_BOX.y + KEYS_BOX.d + PROUD, z: 2, w: 4, h: 5.6, gap: 0.6, count: 3, size: "m", housing: { x: KEYS_BOX.x + 1.4, z0: 1, z1: 8.6 } },
   aboard: { x: CAR.x + 16.4, y: CAR_FRONT + PROUD, z: 14.6, w: 3.4, h: 4.6, gap: 0.5, count: 2, size: "s", housing: { x: CAR.x + 15.4, z0: 14, z1: 19.8 } },
   sent: { x: DESK.x + 5, y: DESK_FRONT + PROUD, z: TOP + 0.9, w: 3.6, h: 5, gap: 0.5, count: 3, size: "m", housing: { x: DESK.x + 3.9, z0: TOP + 0.4, z1: TOP + 6.4 } },
-  stale: { x: 85.2, y: SCREEN_FACE + PROUD, z: 4.6, w: 4, h: 5.6, gap: 0.55, count: 2, size: "m", housing: { x: 84, z0: 3.8, z1: 11 } },
+  stale: { x: 85.2, y: SCREEN_FACE + PROUD, z: 3.6, w: 4, h: 5.6, gap: 0.55, count: 2, size: "m", housing: { x: 84, z0: 2.8, z1: 10 } },
 };
 const housingW = (c) => 2 * (c.x - c.housing.x) + c.count * c.w + (c.count - 1) * c.gap;
 
@@ -267,12 +268,12 @@ function screen() {
     const b = FIELDS[key];
     out.push(`<path class="field" data-field="${key}" d="${k.faceRectY(P, b.x0, b.x1, f, b.z0, b.z1)}"/>`);
   }
-  out.push(rawText(FIELDS.typed.x0, f, FIELDS.typed.z1 + 1.2, t("TYPED", "ESCRITO"), { size: 2.4, tone: "mid" }));
-  out.push(rawText(FIELDS.shown.x0, f, FIELDS.shown.z1 + 1.2, t("RESULTS FOR", "RESULTADOS DE"), { size: 2.4, tone: "mid" }));
+  out.push(rawText(FIELDS.typed.x0, f, FIELDS.typed.z1 + 1, t("TYPED", "ESCRITO"), { size: 2.4, tone: "mid" }));
+  out.push(rawText(FIELDS.shown.x0, f, FIELDS.shown.z1 + 1, t("RESULTS FOR", "RESULTADOS DE"), { size: 2.4, tone: "mid" }));
   out.push(rawText(FIELDS.typed.x0 + 1.8, f, FIELDS.typed.z0 + 2, "", { size: 4, tone: "hi", attr: "data-text=\"typed\"" }));
   out.push(rawText(FIELDS.shown.x0 + 1.8, f, FIELDS.shown.z0 + 2, "", { size: 4, tone: "hi", attr: "data-text=\"shown\"" }));
   out.push(counter(COUNTERS.stale, "stale", 0));
-  out.push(rawText(82.4, f, 6.4, t("OLD ANSWER SHOWN", "RESPUESTA VIEJA"), { size: 2.4, tone: "mid", anchor: "end" }));
+  out.push(rawText(82.4, f, 5, t("OLD ANSWER SHOWN", "RESPUESTA VIEJA"), { size: 2.4, tone: "mid", anchor: "end" }));
   // The stale lamp on top of the panel.
   out.push(S(k.cylinder(LAMP.x, LAMP.y, 2.2, LAMP.z, 0.8, P, 18), { tone: "mid" }));
   out.push(`<g data-lamp="off">${S(k.cylinder(LAMP.x, LAMP.y, 1.6, LAMP.z + 0.8, 2.4, P, 16, 0.4), { tone: "hi", crease: "lo" })}</g>`);

@@ -148,8 +148,9 @@ function cabinet() {
   const out = [];
   out.push(drawerCabinet(P, { ...CAB, z: 0, plinth: 3, h: CAB_H - 3, face: "x", cap: { h: 3, over: 1.5 }, drawers: { rows: 4, pad: 6, vgap: 2, bottom: 5, top: 6 }, name: "records" }));
   const fy = CAB.y + CAB.d;
-  out.push(S(k.slabOf({ x: CAB.x + 10, y: fy, w: 30, d: 1, r: 0.3 }, 36, 12, P, 2), { tone: "hi", crease: "none" }));
-  out.push(D([at([CAB.x + 12, fy + 1, 46]), at([CAB.x + 38, fy + 1, 46]), at([CAB.x + 12, fy + 1, 38]), at([CAB.x + 38, fy + 1, 38])], { size: 0.4, tone: "lo" }));
+  // the schema plate, wide enough for SCHEMA v1 at the text floor
+  out.push(S(k.slabOf({ x: CAB.x + 4, y: fy, w: 42, d: 1, r: 0.3 }, 36, 12, P, 2), { tone: "hi", crease: "none" }));
+  out.push(D([at([CAB.x + 6, fy + 1, 46]), at([CAB.x + 44, fy + 1, 46]), at([CAB.x + 6, fy + 1, 38]), at([CAB.x + 44, fy + 1, 38])], { size: 0.4, tone: "lo" }));
   out.push(`<text data-schema class="iso-face-text" data-tone="mid" transform="${k.sideMatrix([CAB.x + 25, fy + 1], 40.5, P, "left")}" font-size="4.2" text-anchor="middle">SCHEMA v1</text>`);
   out.push(L(faceY(CAB.x + 10, CAB.x + 40, fy + 1, 26, 32), { tone: "lo" }));
   out.push(L(faceY(CAB.x + 10, CAB.x + 40, fy + 1, 12, 18), { tone: "lo" }));

@@ -47,7 +47,7 @@ const RUNS = {
     const line = (r) => "\u201c" + r.text + "\u201d: " + r.kept + " kept" + (r.kept ? " (" + r.good + " relevant)" : "") + ", best " + r.top.toFixed(2);
     const lineEs = (r) => "\u201c" + r.text + "\u201d: " + r.kept + (r.kept === 1 ? " conservado" : " conservados") + (r.kept ? " (" + r.good + (r.good === 1 ? " relevante)" : " relevantes)") : "") + ", mejor " + r.top.toFixed(2);
     return { verdict: t(rows.map(line).join(" \u00b7 ") + ".", rows.map(lineEs).join(" \u00b7 ") + "."),
-      bars: rows.map((r) => [r.text.length > 34 ? r.text.slice(0, 32) + "\u2026" : r.text, Math.min(1, r.kept / 5), t(r.kept + " kept, " + r.junk + " junk" + (r.gold && !r.good ? ", answer dropped" : ""), (r.kept === 1 ? "queda 1, " : "quedan " + r.kept + ", ") + r.junk + (r.junk === 1 ? " ajeno" : " ajenos") + (r.gold && !r.good ? ", respuesta descartada" : "")), r.junk > 0 || (r.gold > 0 && r.good === 0)]) };
+      bars: rows.map((r) => [r.text, Math.min(1, r.kept / 5), t(r.kept + " kept, " + r.junk + " junk" + (r.gold && !r.good ? ", answer dropped" : ""), (r.kept === 1 ? "queda 1, " : "quedan " + r.kept + ", ") + r.junk + (r.junk === 1 ? " ajeno" : " ajenos") + (r.gold && !r.good ? ", respuesta descartada" : "")), r.junk > 0 || (r.gold > 0 && r.good === 0)]) };
   },
 };
 

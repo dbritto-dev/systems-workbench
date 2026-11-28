@@ -88,8 +88,8 @@ function desk() {
   // a window ledge in front of each lane
   for (const x of LANE_X) out.push(S(k.slabOf({ x: x - 9, y: DESK_FRONT, w: 18, d: 2.6, r: 0.5 }, 7, 1.4, P, 2), { tone: "hi", crease: "lo" }));
   // the lines on the record, on the front right of B's window
-  out.push(digitCounter(P, { x: 30, y: DESK_FRONT, z: 3.4, count: 3, w: 4, h: 5.2, gap: 0.5, pad: 1, name: "lines" }));
-  out.push(text(45.6, DESK_FRONT, 4.6, t("LINES", "LÍNEAS"), 2.8));
+  out.push(digitCounter(P, { x: 27.6, y: DESK_FRONT, z: 3.4, count: 3, w: 4, h: 5.2, gap: 0.5, pad: 1, name: "lines" }));
+  out.push(text(43.2, DESK_FRONT, 4.6, t("LINES", "LÍNEAS"), 2.8));
   // siblings kept, on the right face
   const side = DESK.x + DESK.w;
   out.push(digitCounter(P, { x: side, y: DESK_FRONT - 4, z: 3.4, count: 3, face: "x", w: 4, h: 5.2, gap: 0.5, pad: 1, name: "siblings" }));

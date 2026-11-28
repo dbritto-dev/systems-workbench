@@ -36,9 +36,9 @@ export const GATE_Y = -47;
 // The cache: a low plinth with a card holder per key; each card is the last copy of that key's data.
 export const RACK = { y: -24, d: 16 };
 export const RACK_FACE = RACK.y + RACK.d;                       // -8
-const BASE_H = 10.6;   // the lip holds two lines at 9 px: the key, then IN USE and its counter
+const BASE_H = 12.2;   // the lip holds two lines at 9 px: the key, then IN USE and its counter under its end
 export const CARD = { y: -17.5, dx: 6, z: BASE_H, w: 24, h: 13.5 };
-export const GAUGE = { dx: -13, y: -17.6, z: BASE_H, r: 5, h: 2.4 };
+export const GAUGE = { dx: -13, y: -18.2, z: BASE_H, r: 4.6, h: 2.4 };   // clear of FRESH in front of it
 // The screen at the front left, its face toward the viewer.
 const STAND = { x: -170, y: -4, w: 118, d: 18, r: 2 };
 const PANEL = { x: -166, y: 1, w: 110, d: 3, r: 0.6 };
@@ -141,9 +141,9 @@ function cache() {
     out.push(`<path class="gauge-pie" data-pie="${i}" d=""/>`);
     out.push(L(k.radialTicks(gx, GAUGE.y, GAUGE.r, 12, 3, GAUGE.z + GAUGE.h, [0.6, 1.1], P).major, { tone: "lo" }));
     out.push(D([at([gx, GAUGE.y, GAUGE.z + GAUGE.h])], { size: 0.5, tone: "hi" }));
-    out.push(text(gx - GAUGE.r - 0.6, RACK_FACE - 0.9, BASE_H, t("FRESH", "FRESCO"), 2, { face: "top" }));
+    out.push(text(gx - GAUGE.r - 0.6, RACK_FACE - 0.5, BASE_H, t("FRESH", "FRESCO"), 2, { face: "top" }));
     // the lip: the query key, and how many tiles use it
-    out.push(faceText(P, [x + 1.6, RACK_FACE, 6.4], "", { size: 2.5, tone: "hi", attr: `data-key="${i}"` }));
+    out.push(faceText(P, [x + 1.6, RACK_FACE, 8], "", { size: 2.5, tone: "hi", attr: `data-key="${i}"` }));
     out.push(`<g data-inuse="${i}">${text(x + 1.6, RACK_FACE, 1.2, t("IN USE", "EN USO"), 2)}</g>`);
     // the gc countdown: printed in its place while nobody uses the key
     out.push(faceText(P, [x + 1.6, RACK_FACE, 1.2], "", { size: 2, tone: "hi", attr: `data-gc="${i}"` }));

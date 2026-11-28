@@ -111,7 +111,7 @@ function accountPanel() {
   const row = (z, words, name) => text(x0, FACE, z + 2.6, words, 3.4)
     + digitCounter(P, { x: x0 + 28, y: FACE, z, count: 5, w: 5.2, h: 7.4, gap: 0.6, pad: 1.2, name });
   out.push(row(24, t("BALANCE", "SALDO"), "balance"));
-  out.push(row(12, t("SHOULD BE", "DEBERÍA SER"), "expected"));
+  out.push(row(12, t("SHOULD BE", "ESPERADO"), "expected"));
   // the versions: the row's last committed values, oldest at the left; under each, the desks whose read saw it
   out.push(text(VER.x, FACE, TOP - 15, t("VERSIONS", "VERSIONES"), 3));
   for (let j = 0; j < VERSIONS; j++) {

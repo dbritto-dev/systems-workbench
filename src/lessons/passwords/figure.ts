@@ -167,10 +167,10 @@ function rig() {
   // counters on the front: how far down the guess list (d.d × 10^ee) and the rig's clock (dddd.d and a unit)
   const y = RIG_FRONT, z = 2;
   const g = RIG.x + 4;
-  out.push(housing(g - 1.2, g + 2 * WH.w + 9.4 + span(2) + 1.2, y, z - 1.2, z + WH.h + 1.2));
+  out.push(housing(g - 1.2, g + 2 * WH.w + 10.8 + span(2) + 1.2, y, z - 1.2, z + WH.h + 1.2));
   out.push(wheels(g, y, z, 1, "gM"), dot(g + WH.w + 0.9, y, z + 0.6), wheels(g + WH.w + 1.8, y, z, 1, "gF"));
-  out.push(faceText(P, [g + 2 * WH.w + 3, y, z + 1.2], "×10", { size: CAP, tone: "hi" }));
-  out.push(wheels(g + 2 * WH.w + 9.4, y, z + 1.6, 2, "gE"));
+  out.push(faceText(P, [g + 2 * WH.w + 2.6, y, z + 1.2], "×10", { size: CAP, tone: "hi" }));
+  out.push(wheels(g + 2 * WH.w + 10.8, y, z + 1.6, 2, "gE"));
   out.push(cap(g - 1.2, y, CAP_Z(z), t("GUESSES", "INTENTOS")));
   const c = RIG.x + 37;
   out.push(housing(c - 1.2, c + span(5) + 2.2, y, z - 1.2, z + WH.h + 1.2), wheels(c, y, z, 4, "clockI"), dot(c + span(4) + 1, y, z + 0.6), wheels(c + span(4) + 2, y, z, 1, "clockF"));

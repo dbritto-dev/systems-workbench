@@ -166,8 +166,8 @@ function pressFront() {
 }
 // labels for the press and its meter, printed on the plate in front of it
 function pressLabels() {
-  // two lines on the belt's front face, left of the press's front leg
-  return faceText(P, [BELT.x + 10, BELT.y + BELT.d, 2.2], t("CONTEXT PRESS", "PRENSA DE CONTEXTO"), { size: 2.1, tone: "mid" });
+  // on the belt's front face, just right of the press's front legs (left of them there's room for ten letters)
+  return faceText(P, [PRESS_X + 12, BELT.y + BELT.d, 2.2], t("CONTEXT PRESS", "PRENSA DE CONTEXTO"), { size: 2.1, tone: "mid" });
 }
 
 // The two cabinets the cards are filed in. Each has a lamp on top that lights while it is searched,
@@ -250,7 +250,7 @@ function scoreboard() {
   out.push(meter(P, { x: SCORE.x + 22, y: front, z: 2.6, r: 7.4, ticks: 8, zone: 0.5, name: "failrate", value: 0.2 }));
   out.push(label(SCORE.x + 36, front, 7.6, t("MISSED", "FALLAS"), 2.4), label(SCORE.x + 36, front, 2.6, "0–40%", 2.4));
   out.push(`<g data-miss-lamp>${variants("miss", { off: lamp(P, [SCORE.x + SCORE.w - 6, SCORE.y + 6, SCORE_H], { r: 2.6 }), on: lamp(P, [SCORE.x + SCORE.w - 6, SCORE.y + 6, SCORE_H], { r: 2.6, lit: true }) }, "off")}</g>`);
-  out.push(faceText(P, [SCORE.x + SCORE.w - 16, SCORE.y + 8, SCORE_H], t("MISS", "FALLA"), { face: "top", size: 2.4, tone: "mid", anchor: "middle" }));
+  out.push(faceText(P, [SCORE.x + SCORE.w - 22, SCORE.y + 8, SCORE_H], t("MISS", "FALLA"), { face: "top", size: 2.4, tone: "mid", anchor: "middle" }));
   return out.join("");
 }
 

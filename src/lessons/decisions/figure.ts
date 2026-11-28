@@ -39,7 +39,7 @@ export const TILES = TILE.cols * TILE.rows;
 // the reply slip, and where it goes: the gate, then the tray
 export const SLIP = { w: 30, h: 12 };
 export const SLIP_AT = [-112, 2, DESK_H];          // left edge, face plane y, bottom
-const GATE = { x: -67, y: -9, w: 12, d: 6, r: 0.6 };
+const GATE = { x: -69.5, y: -9, w: 17, d: 6, r: 0.6 };   // wide enough for PARSER at 9 px
 const GATE_H = 5;
 export const GATE_X = GATE.x + GATE.w / 2, GATE_Y = GATE.y + 3;
 const TRAY = { x: -51, y: -6, w: 35, d: 16, r: 0.8 };
@@ -98,7 +98,9 @@ function writingDesk() {
   out.push(L(k.planOutline(k.insetPlan(WDESK, 2.4), DESK_H, P), { tone: "faint" }));
   // the bed the tokens are laid on, and its caption in front
   out.push(S(k.slabOf(BED, DESK_H, 0.6, P, 3, 0.2), { tone: "lo", crease: "none" }));
-  out.push(faceText(P, [BED.x + 1, BED.y + BED.d + 4.6, DESK_H], t("TOKENS WRITTEN", "TOKENS ESCRITOS"), { face: "top", size: 2.6, tone: "mid" }));
+  // two lines past the bed's right end, clear of the parser gate and its arm
+  out.push(faceText(P, [BED.x + BED.w + 2, BED.y + BED.d + 5.2, DESK_H], "TOKENS", { face: "top", size: 2.6, tone: "mid" }));
+  out.push(faceText(P, [BED.x + BED.w + 2, BED.y + BED.d + 9, DESK_H], t("WRITTEN", "ESCRITOS"), { face: "top", size: 2.6, tone: "mid" }));
   // the tiles past the bed's room: "+N" at the end of its last row
   out.push(faceText(P, [BED.x + BED.w + 1.4, BED.y + BED.d - 1.6, DESK_H + 0.6], "", { face: "top", size: 3, tone: "hi", attr: "data-more-tokens" }));
   // the reply caption, on the desk top in front of the slip
@@ -129,7 +131,7 @@ function tiles() {
 const PIVOT = DESK_H + GATE_H + 3;
 function gate() {
   const out = [S(k.slabOf(GATE, DESK_H, GATE_H, P, 3, 0.3), { tone: "mid", crease: "lo" })];
-  out.push(faceText(P, [GATE.x + GATE.w / 2, GATE.y + GATE.d, DESK_H + 1.4], "PARSER", { size: 2.3, tone: "hi", anchor: "middle" }));
+  out.push(faceText(P, [GATE.x + GATE.w - 0.8, GATE.y + GATE.d, DESK_H + 1.4], "PARSER", { size: 2.3, tone: "hi", anchor: "end" }));
   out.push(S(k.cylinder(GATE_X, GATE_Y, 1.1, DESK_H + GATE_H, 4, P, 14), { tone: "mid", crease: "none" }));
   const up = S(k.slabOf({ x: GATE_X - 0.7, y: GATE_Y - 0.7, w: 1.4, d: 1.4, r: 0.3 }, PIVOT, 13, P, 2), { tone: "hi", crease: "lo" });
   return out.join("") + `<g data-variants="gate" class="wb-variants"><g data-variant="up" data-off>${up}</g><g data-variant="down"></g></g>`;

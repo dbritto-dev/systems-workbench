@@ -96,7 +96,7 @@ function callStack(initial) {
   // Pedestal with the two counters on its front.
   out.push(S(k.slabOf(PED, 0, PED_H, P, 4, 0.6), { tone: "mid" }));
   // their names lie on the pedestal top in front of the tower, above each counter
-  for (const [x, words] of [[COUNTERS.depth.x, bi("DEPTH", "PROF.")], [COUNTERS.deepest.x, bi("DEEPEST", "MÁXIMA")]]) out.push(k.faceTextSvg(k.topMatrix([x, PED.y + PED.d - 2.4], PED_H, P, "x"), words, { size: 2.1, tone: "mid" }));
+  for (const [x, words] of [[COUNTERS.depth.x, bi("DEPTH", "PROF.")], [COUNTERS.deepest.x, bi("DEEPEST", "MÁXIMA")]]) out.push(k.faceTextSvg(k.topMatrix([x, PED.y + PED.d - 1.4], PED_H, P, "x"), words, { size: 2.1, tone: "mid" }));
   out.push(digitCounter(P, { ...COUNTERS.depth, housing: false, name: "depth", value: initial.length }));
   out.push(digitCounter(P, { ...COUNTERS.deepest, housing: false, name: "deepest", value: initial.length }));
   // Backboard with a ruler of frame levels beside the stack, the limit marked.
