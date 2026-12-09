@@ -41,6 +41,9 @@ function plate() {
     basePlate(P, PLATE, { height: PLATE_H, foot: FOOT_H }),
     rulerStrip(P, { x: -160, y: 76, w: 120, d: 7, r: 1 }),
     labelPlate(P, { x: -160, y: -76, w: 46, d: 20, r: 1.5 }, [[-154, -70, 26], [-154, -65.5, 34], [-154, -61, 18]]),
+    // what the lanes and the counters stand for, on the plate in front of the lanes and beside the counters
+    faceText(P, [LANE.from + 4, LANES[4] + LANE.half + 9, 0], t("QUEUES", "COLAS"), { face: "top", size: 3, tone: "mid" }),
+    faceText(P, [COUNTER.x + COUNTER.w + 7, LANES[4] + 4, 0], t("SERVERS", "SERVIDORES"), { face: "top", along: "y", size: 3, tone: "mid" }),
   ];
   return out.join("");
 }
@@ -171,8 +174,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A parcel sorting station on a base plate. Parcels ride an infeed conveyor onto a turntable whose arm turns to send each one down one of five lanes. Every lane ends at a counter with a press that works through its queue one parcel at a time. A gate at the start of each lane shows whether the turntable still sends parcels there, and a shutter closes a counter that has gone down.",
-      "Una estación de clasificación de paquetes sobre una placa base. Los paquetes llegan por una cinta de entrada a un plato giratorio cuyo brazo gira para mandar cada uno por uno de cinco carriles. Cada carril termina en un mostrador con una prensa que despacha su cola un paquete a la vez. Una barrera al inicio de cada carril muestra si el plato todavía manda paquetes ahí, y una cortina cierra el mostrador que se cayó."),
+      "A parcel sorting station on a base plate. Parcels ride an infeed conveyor onto a turntable whose arm turns to send each one down one of five lanes (QUEUES). Every lane ends at a counter (SERVERS, numbered 1 to 5) with a press that works through its queue one parcel at a time. A gate at the start of each lane shows whether the turntable still sends parcels there, and a shutter closes a counter that has gone down.",
+      "Una estación de clasificación de paquetes sobre una placa base. Los paquetes llegan por una cinta de entrada a un plato giratorio cuyo brazo gira para mandar cada uno por uno de cinco carriles (COLAS). Cada carril termina en un mostrador (SERVIDORES, numerados del 1 al 5) con una prensa que despacha su cola un paquete a la vez. Una barrera al inicio de cada carril muestra si el plato todavía manda paquetes ahí, y una cortina cierra el mostrador que se cayó."),
     body: [
       plate(),
       infeed(),
