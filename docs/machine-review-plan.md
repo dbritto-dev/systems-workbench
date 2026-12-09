@@ -203,7 +203,9 @@ Phases 0–2 are done (commits `2fa2d58` to `369862b`). Where the build differs 
   it); pagination's ROWS is in front of the rail's old end (the carriage parks at the new end);
   rolling's INSTANCE is on the plate in front of the feed rail; probes' HEALTH is beside the first
   inspector (the kiosk hid the spot in front of the board).
-- **kafkalog:** the lag boards lie on the gantry tops as planned. The lower, offset boards still
-  stand over the tracks and can hide a car number on the track behind; moving them is open.
-- **swr:** keys and IN USE counters no longer overlap, but ['user', 1] ends about one unit from
-  its counter, not two.
+- **kafkalog:** both boards now lie flat on the gantry's top (offset in front, lag behind), so
+  neither hides a car on the track behind; legend and texts updated (`ac82cea`).
+- **swr:** keys start 0.6 further left and counters sit 0.5 further right, about two units apart
+  (`9b5cac4`).
+- **stacks:** the undo and redo posts stand at the plates' sides and no longer cross the DOCUMENT
+  letters (`f122c1d`). decisions' arm still crosses PARSER's first letter while lowered (accepted).
