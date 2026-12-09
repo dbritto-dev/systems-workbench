@@ -5,7 +5,7 @@
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy) through the workbench layer.
 import * as k from "../../../workbench/kit.mjs";
 import { t } from "../../../workbench/i18n.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { shorthand } from "../../lib/draw";
 
 export const WIDTH = 700;
@@ -61,6 +61,8 @@ function bench(b) {
   const top = { x: b.x0, y: b.y0, w: BENCH.w, d: BENCH.d, r: 1.6 };
   out.push(S(k.slabOf(top, 12, 3, P, 3, 0.6), { tone: "mid" }));
   out.push(L(k.planOutline(k.insetPlan(top, 2.2), BENCH.h, P, 3), { tone: "faint" }));
+  // each bench is a core: the front-left one says so, on its top in front of the crate
+  if (b.i === 4) out.push(faceText(P, [b.x0 + 3, b.front - 1, BENCH.h], t("CORE", "NÚCLEO"), { face: "top", size: 3, tone: "mid" }));
   out.push(D([[b.x0 + 3.5, b.y0 + 3.5], [b.x0 + BENCH.w - 3.5, b.y0 + 3.5]].map(([x, y]) => at([x, y, BENCH.h])), { size: 0.4, tone: "lo" }));
   const vise = { x: b.x0 + BENCH.w - 9, y: b.front - 1, w: 6, d: 3.4, r: 0.6 };
   out.push(S(k.slabOf(vise, 10.5, 4.5, P, 2, 0.3), { tone: "mid", crease: "none" }));
@@ -142,6 +144,7 @@ function packing() {
   const table = { x: 108, y: -56, w: 52, d: 64, r: 2 };
   out.push(S(k.slabOf(k.insetPlan(table, 2), 0, 12, P, 3, 0.5), { tone: "mid", inner: L(k.sideSeam(k.insetPlan(table, 2), 6, P, 3), { tone: "faint" }) }));
   out.push(S(k.slabOf(table, 12, 3, P, 4, 0.6), { tone: "mid" }));
+  out.push(faceText(P, [table.x + 5, table.y + table.d - 2, 3], t("SERIAL", "SERIAL"), { size: 3, tone: "mid" }));
   out.push(S(k.slabOf({ x: TRAY.x, y: TRAY.y, w: TRAY.w, d: TRAY.d, r: 1 }, 15, 0.8, P, 3), { tone: "lo", crease: "none" }));
   out.push(L(k.planOutline({ x: TRAY.x + 0.6, y: TRAY.y + 0.6, w: TRAY.w - 1.2, d: TRAY.d - 1.2, r: 0.6 }, 15.8, P, 2), { tone: "faint" }));
   out.push(`<g data-tiles>${TILES.map(([x, y], i) => `<g data-tile="${i}" style="display:none">${S(k.slabOf({ x, y, w: 4, d: 5, r: 0.4 }, 15.8, 1.6, P, 2), { tone: "hi", crease: "lo" })}</g>`).join("")}</g>`);
@@ -162,8 +165,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A workshop on a base plate. A foreman at a desk splits each job into chunks and sets them on a pallet. Workers at up to eight workbenches pick chunks up and work on them at the same time. One shared T-handled tool sits on a rack in the aisle and can only be used at one bench at a time; workers waiting for it drop tokens on a queue rail beside the rack. Every finished chunk goes to a single packing station, which merges them and presses the finished job alone.",
-      "Un taller sobre una placa base. Un capataz en un escritorio divide cada trabajo en bloques y los pone en un pallet. Los trabajadores de hasta ocho bancos toman bloques y los trabajan al mismo tiempo. Una única herramienta compartida con mango en T está en un soporte del pasillo y solo se puede usar en un banco a la vez; los que la esperan dejan fichas en un riel de fila junto al soporte. Cada bloque terminado va a una sola estación de empaque, que los une y prensa el trabajo terminado sola."),
+      "A workshop on a base plate. A foreman at a desk splits each job into chunks and sets them on a pallet. Workers at up to eight workbenches (cores; the front-left one is marked CORE) pick chunks up and work on them at the same time. One shared T-handled tool sits on a rack in the aisle and can only be used at one bench at a time; workers waiting for it drop tokens on a queue rail beside the rack. Every finished chunk goes to a single packing station (SERIAL), which merges them and presses the finished job alone.",
+      "Un taller sobre una placa base. Un capataz en un escritorio divide cada trabajo en bloques y los pone en un pallet. Los trabajadores de hasta ocho bancos (núcleos; el de adelante a la izquierda dice NÚCLEO) toman bloques y los trabajan al mismo tiempo. Una única herramienta compartida con mango en T está en un soporte del pasillo y solo se puede usar en un banco a la vez; los que la esperan dejan fichas en un riel de fila junto al soporte. Cada bloque terminado va a una sola estación de empaque (SERIAL), que los une y prensa el trabajo terminado sola."),
     body: [
       plate(),
       foreman(),
