@@ -7,7 +7,7 @@
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
 import { t } from "../../../workbench/i18n.mjs";
-import { basePlate, rulerStrip, digitCounter } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, digitCounter, faceText } from "../../../workbench/parts.mjs";
 import { shorthand } from "../../lib/draw";
 
 export const WIDTH = 700;
@@ -74,6 +74,8 @@ function register() {
   const out = [];
   out.push(S(k.slabOf(CAB, 0, CAB_H, P, 4, 0.6), { tone: "mid", inner: L(XS.map((cx) => k.faceRectY(P, cx - 6, cx + 6, CAB_FRONT, 0.6, 3.6)).join(""), { tone: "lo" }) }));
   out.push(`<g data-unit="main">${counter(COUNTERS.main, "main", 0)}</g>`);
+  // the register's wheels are the total every branch is adding to
+  out.push(faceText(P, [CAB.x + 4, CAB_FRONT, 14], "TOTAL", { size: 3, tone: "mid" }));
   COUNTERS.slot.forEach((c, i) => out.push(`<g data-unit="slot${i}" style="display:none">${counter(c, "slot" + i, 0)}</g>`));
   out.push(`<g data-unit="cas" style="display:none">${stamp()}${spindle()}</g>`);
   return out.join("");
@@ -142,8 +144,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "Three branch offices on a base plate send couriers along tracks to a central register cabinet. Each branch desk has a hand tally clicker counting the adds it took and a counter display showing the total it last read. The register shows either one big shared counter, guarded by a stamp and a spindle of rejected slips for compare-and-swap, or one slot counter per branch. A boom barrier can cut the far branch's track.",
-      "Tres sucursales sobre una placa base envían mensajeros por vías hasta un gabinete de registro central. Cada escritorio de sucursal tiene un contador de mano que cuenta las sumas que recibió y una pantalla que muestra el total que leyó por última vez. El registro muestra un gran contador compartido, vigilado por un sello y un pincho de boletas rechazadas para compare-and-swap, o un contador por sucursal. Una barrera puede cortar la vía de la sucursal lejana.",
+      "Three branch offices on a base plate send couriers along tracks to a central register cabinet, marked TOTAL. Each branch desk has a hand tally clicker counting the adds it took and a counter display showing the total it last read. The register shows either one big shared counter, guarded by a stamp and a spindle of rejected slips for compare-and-swap, or one slot counter per branch. A boom barrier can cut the far branch's track.",
+      "Tres sucursales sobre una placa base envían mensajeros por vías hasta un gabinete de registro central, marcado TOTAL. Cada escritorio de sucursal tiene un contador de mano que cuenta las sumas que recibió y una pantalla que muestra el total que leyó por última vez. El registro muestra un gran contador compartido, vigilado por un sello y un pincho de boletas rechazadas para compare-and-swap, o un contador por sucursal. Una barrera puede cortar la vía de la sucursal lejana.",
     ),
     body: [
       plate(),
