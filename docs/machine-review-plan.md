@@ -192,9 +192,8 @@ message (it is short: the axe run on these lessons reported no violation at `ebc
 
 Phases 0–2 are done (commits `2fa2d58` to `369862b`). Where the build differs from §5 and §6:
 
-- **Words dropped:** connpool's POOL (the cabs are moving tokens) and SETUP (a booth is 6 units
-  wide); rolling's READY (the flag base is a 1.8-unit disc, and the flag plate moves). The legend
-  still names these.
+- **Words dropped:** connpool's SETUP (a booth is 6 units wide); the legend still names it. connpool's
+  POOL (in front of the first rank) and rolling's READY (on the first bay's socket) were added later.
 - **Words changed:** concurrency TIMERS / TEMPORIZADORES (the legend's Spanish); hashring
   ANILLO DE HASH; probes SHARED WAREHOUSE / ALMACÉN COMPARTIDO on the warehouse roof, the legend's
   own word; featureflags SERVER, parallelism CORE and connpool INSTANCE are singular, on the first
@@ -208,4 +207,4 @@ Phases 0–2 are done (commits `2fa2d58` to `369862b`). Where the build differs 
 - **swr:** keys start 0.6 further left and counters sit 0.5 further right, about two units apart
   (`9b5cac4`).
 - **stacks:** the undo and redo posts stand at the plates' sides and no longer cross the DOCUMENT
-  letters (`f122c1d`). decisions' arm still crosses PARSER's first letter while lowered (accepted).
+  letters (`f122c1d`). decisions' gate now runs right of the arm's pivot, so the lowered arm no longer crosses PARSER.
