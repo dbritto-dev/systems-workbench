@@ -4,7 +4,7 @@
 // The parts that change with the cluster (pegs, drum face, lever, bins) are drawn in the browser by live.ts; the still
 // frame leaves their groups empty.
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 
@@ -58,6 +58,7 @@ function ring() {
   out.push(L(RING.groove.map((r) => k.ring(cx, cy, r, RING.top, P, 96)).join(""), { tone: "lo" }));
   out.push(L(k.ring(cx, cy, 22, RING.top, P, 48), { tone: "faint" }));
   out.push(k.faceTextSvg(k.topMatrix([cx, cy - 28], RING.top, P, "x"), "0°", { size: 3, tone: "lo", anchor: "middle" }));
+  out.push(faceText(P, [cx, cy + 32, RING.top], t("HASH RING", "ANILLO DE HASH"), { face: "top", size: 3, tone: "mid", anchor: "middle" }));
   return out.join("");
 }
 
@@ -85,6 +86,7 @@ function drum() {
   const out = [];
   out.push(S(k.slabOf(base, 0, DRUM.z, P, 4, 0.6), { tone: "mid" }));
   out.push(D(k.corners(base, 4).map(([x, y]) => at([x, y, DRUM.z])), { size: 0.4 }));
+  out.push(faceText(P, [base.x + 3, base.y + base.d, 1.2], t("MODULO", "MÓDULO"), { size: 3, tone: "mid" }));
   out.push(S(k.cylinder(cx, cy, DRUM.r, DRUM.z, DRUM.top - DRUM.z, P, 64, 0.6), { tone: "hi", crease: "lo" }));
   out.push(L(k.knurl(cx, cy, DRUM.r, DRUM.z + 1, DRUM.top - 4, 64, P), { tone: "lo" }));
   out.push(L(k.sideArc(cx, cy, DRUM.r, DRUM.top - 4, P, 40), { tone: "faint" }));
@@ -107,8 +109,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A sorting carousel on a base plate. Cards (keys) come out of a hopper. In ring mode each card lands on a turntable at its hash angle, slides clockwise to the next marker peg and goes to the bin that owns that peg. In modulo mode a lever sends cards to a selector drum that picks bin number hash mod n instead. Six bins along the front stand for nodes A to F; the height of each stack is that node's share of the keys.",
-      "Un carrusel clasificador sobre una placa base. Las tarjetas (claves) salen de una tolva. En modo anillo, cada tarjeta cae sobre una plataforma giratoria en su ángulo de hash, se desliza en sentido horario hasta la siguiente clavija marcadora y va al cajón dueño de esa clavija. En modo módulo, una palanca manda las tarjetas a un tambor selector que elige en su lugar el cajón número hash mod n. Seis cajones al frente representan los nodos A a F; la altura de cada pila es la parte de las claves de ese nodo.",
+      "A sorting carousel on a base plate. Cards (keys) come out of a hopper. In ring mode each card lands on a turntable (HASH RING) at its hash angle, slides clockwise to the next marker peg and goes to the bin that owns that peg. In modulo mode a lever sends cards to a selector drum (MODULO) that picks bin number hash mod n instead. Six bins along the front stand for nodes A to F; the height of each stack is that node's share of the keys.",
+      "Un carrusel clasificador sobre una placa base. Las tarjetas (claves) salen de una tolva. En modo anillo, cada tarjeta cae sobre una plataforma giratoria (ANILLO DE HASH) en su ángulo de hash, se desliza en sentido horario hasta la siguiente clavija marcadora y va al cajón dueño de esa clavija. En modo módulo, una palanca manda las tarjetas a un tambor selector (MÓDULO) que elige en su lugar el cajón número hash mod n. Seis cajones al frente representan los nodos A a F; la altura de cada pila es la parte de las claves de ese nodo.",
     ),
     body: [
       plate(),
