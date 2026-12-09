@@ -1,8 +1,9 @@
 # Machine Review Plan: the 86 workbench machines
 
-Status: draft, revised after Goldfish review round 1 (`docs/goldfish_review_report.md`).
-Scope: the drawing code of 24 machines (`src/lessons/<slug>/figure.ts` and the lesson-side drawing files
-named in §7), three check tools, and the previews of the changed machines.
+Status: draft, revised after Goldfish review rounds 1 and 2 (`docs/goldfish_review_report_round1.md`,
+`docs/goldfish_review_report_round2.md`).
+Scope: the drawing code of 21 machines (17 to name in §5, 4 to re-lay in §6), one change to the
+word check, one new accessibility runner, and the previews of the changed machines.
 
 ## 1. Goals and non-goals
 
@@ -11,203 +12,178 @@ look at the machine, name its parts, and see the idea happen.
 
 ### Goals
 
-1. The 18 machines listed in §5 name their main parts on the machine itself.
-2. The 6 machines listed in §6 have no word covered by a fixed part.
-3. The checks can prove both: Phase 0 gives `check:words` the power to tell a fixed cover from a
-   moving one at several moments, and puts the accessibility check in the repo.
+1. The 17 machines in §5 carry the words listed there, each on or directly in front of its part.
+2. The 4 machines in §6 no longer have a word hidden or crowded by a standing part, judged as §6
+   says per machine.
+3. No changed lesson gains a check failure: `check:site`, `check:words`, `text-size`, and axe
+   (WCAG 2.2 A/AA, which the project requires of every page).
 
-### Definitions
+### The word list
 
-- **Word:** a drawn `<text>` in the figure, read at first paint in English, whose content has two
-  or more letters and is not only a unit (`ms`, `s`, `/s`, `%`). Single letters (station letters,
-  lane numbers) and counter digits are not words. `tools/part-names.cjs` (Phase 0) prints the
-  words of each machine; §2 and §5 use its output.
-- **Main part:** a part named in a `raised` or `flat` key of the lesson's legend (`plate.keys` in
-  `page.ts`). `lit` keys name states, not parts. A group of six or more identical instances with
-  no shared base (broadcast's 25 relay stations) is named by the legend only.
-- **Named:** the part's name, or its plain synonym given in §5, is drawn on the part or directly
-  in front of it (src/lessons/README.md, "Machine conventions").
+§5 is the authoritative list of words to add. Each row names the legend key (`plate.keys` in the
+lesson's `page.ts`) it comes from. A legend part gets no new word when:
+
+- it is already identified by letters or numbers drawn on it (pubsub's stations A–E, ratelimit's
+  lanes A–C, hashring's bins A–F, loadbalancing's lane numbers, counter's branch letters);
+- it is a moving token, not a part (eventloop's pucks, tiles, blocks and discs; cars, parcels,
+  tickets);
+- it is ground, not a part (connpool's roads, lay-bys, lots and kerb);
+- it is a group of six or more identical instances with no shared base (broadcast's 25 relay
+  stations).
+
+Each word is the concept the legend gives after its colon ("Card rack: the cache" → CACHE), in
+the singular when it labels one instance and in the plural when it labels a group on its shared
+base.
 
 ### Non-goals
 
-- New kit parts, and moving machines onto shared parts. Round 1 showed that the helpers grouped
-  by name draw different shapes, and that the common cases are already covered by `k.wireSvg`,
-  `show()` (`src/runtime/dom.ts`), `lane`, `track` and `bin` (see §4). A later plan can take this
-  on from an inventory built by shape and live behaviour.
-- Auditing the other 68 machines against the main-part rule. `tools/part-names.cjs` makes that
-  audit possible; it is the input of the next plan.
-- Lesson text, simulations (`sim.ts`), experiments, and `neuron` (its words live in `board.ts`,
-  and it has no open issue).
+- New kit parts, and moving machines onto shared parts (§4).
+- Auditing the other 69 machines against this word rule; that is the next plan's work.
+- Lesson text, simulations, experiments, and `neuron` (its words live in `board.ts`; no open issue).
+- stacks and decisions: their remaining covers are accepted (§8).
 
 ## 2. Where the machines stand
 
-Measured on the build of commit `ebc0d39` with the word rule above.
+Counted on the build of commit `ebc0d39` with a one-off script over each built page: the `<text>`
+elements inside the figure's SVG whose content has two or more letters and is not only a unit
+(`ms`, `s`, `/s`, `%`). The script is not kept; §5 does not depend on the counts beyond choosing
+the machines.
 
-- 86 lessons. 14 machines draw no word: async, concurrency, connpool, counter, featureflags,
+- 14 machines draw no word by that rule: async, concurrency, connpool, counter, featureflags,
   hashring, loadbalancing, pagination, parallelism, probes, pubsub, ratelimit, retrystorm,
-  rolling. 4 draw one or two: breaker (TRUNK), cache (1 MIN), eventloop (ms — a unit, so none by
-  the rule), broadcast (MSGS / VALUE, MAX). These 18 are §5.
-- `check:words` on all 86 lessons reports no overlapping pair. It lists partly covered words in
-  ringbuffer, deadlines, renderpath (moving parts passing) and in decisions, stacks, hedging
-  (fixed parts or rails); kafkalog's lag boards cover the cars under them, which the tool cannot
-  see because the cars are moving groups. These are §6, with renderpath and swr, which are
-  crowded enough that a reader has to search for each part.
-- The last review (commit `ebc0d39`) confirmed that every experiment's answer matches the result
-  computed at build.
+  rolling. breaker (TRUNK), cache (1 MIN) and eventloop (only the unit ms) draw at most one.
+  These 17 are §5. broadcast draws MSGS / VALUE and MAX on its gauges and is left as it is.
+- `check:words` on all 86 lessons reports no overlapping pair. It lists partly covered words; the
+  ones a reader notices are in §6. ringbuffer's and deadlines' are tokens passing for a moment and
+  are left as they are.
+- The last review confirmed that every experiment's answer matches the result computed at build.
 
 ## 3. Constraints every change follows
 
-- Text size: new words use `k.textSize(P, 11.2, { width: WIDTH })`, the size the README sets for
-  new text; the 9 px floor (`figureSvg` → `textFloor`) stays a safety net. eventloop is in the
-  11 px set of `tools/text-size.cjs` (`FULL`) and must pass it.
-- Spanish: neutral Latin American Spanish, following `workbench/I18N.md`; both languages through
-  `t(en, es)`.
-- Figure description: when a word or part moves, the `label:` of `buildFigure` is updated in both
-  languages so it still places every part where it is drawn (src/lessons/README.md, line 234).
-- Live code: no `data-*` name a `live.ts` reads is renamed or removed.
-- Commits: one commit per machine, author `dbritto-dev <dbritto.dev@gmail.com>`, committer
-  `Claude <noreply@anthropic.com>`, pushed straight to `main` (the owner's standing rule). Rollback
-  is `git revert` of that machine's commit.
+- **Size:** a new word uses the size of the captions already on that machine, through
+  `k.textSize(P, px, { width: WIDTH, face, along })` with the face and direction it is drawn on.
+  eventloop is in the 11 px set of `tools/text-size.cjs` and uses `px = 11.2`; the others use the
+  machine's existing caption size (9 px floor at the least).
+- **Placement:** on a fixed part, or on the fixed holder or rail of a part the live code moves or
+  inserts. The order is the one `src/lessons/README.md` gives under "When words don't fit": the
+  part's own face; the plate directly in front of it or its top; a shorter word; two lines; a
+  wider part. The choice is made on the longer of the English and Spanish words, and both
+  languages use the same spot. Round parts take the word on their base or on the plate in front.
+- **Spanish:** neutral Latin American Spanish, following `workbench/I18N.md`, through `t(en, es)`.
+- **Figure description:** the `label:` of `buildFigure` names each new word once, in capitals in
+  parentheses after the part's name, in both languages: "the card rack (CACHE)", "el estante de
+  fichas (CACHÉ)".
+- **Live code:** no `data-*` name a `live.ts` reads is renamed, removed, or moved out of its group.
+- **Commits:** one commit per machine and one for Phase 0; author `dbritto-dev
+  <dbritto.dev@gmail.com>`, committer `Claude <noreply@anthropic.com>`, pushed to `main`. This is
+  the owner's instruction for this work; it is not written in the repo. Rollback is `git revert`
+  of that commit.
+- **Security:** no runtime change; the only new dependency is `axe-core`, a dev dependency.
 
 ## 4. Alternatives considered
 
 | Option | Decision | Why |
 | --- | --- | --- |
-| Seven new parts (`belt`, `tray`, `screen`, `hopper`, `ledger`, `cable`, `shutter`) | Rejected | Grouped by helper name; the shapes differ (`ledger` is a card in races, a drawer chest in poison); `cable` is already `k.wireSvg`; `shutter` cannot express breaker's animated lift and repeats `show()`; `tray`/`hopper` overlap `bin` (throttle's tray is already `bin`); `belt` overlaps `lane`/`track`. |
-| One inset-slab primitive (`slabOf` + inset `planOutline`, 211 uses in 73 files) | Deferred | Code tidy-up with no change a reader sees; belongs to the later consolidation plan. |
-| Name parts through a wider legend only | Rejected | The legend already names them; readers must match shapes to it by position, which is the problem. |
-| Name parts with `labelPlate` | Rejected | `labelPlate` draws rule lines that stand for text and takes no words (`parts.mjs:36-43`). `plaque` and `sign` carry text. |
-| Widen every crowded machine's plate | Rejected as a default | A wider plate lowers the scale; every word shrinks and the floor then widens it, the lens regions move, and 11 px lessons can fail. Used only where §6 says so, with the checks in Phase 2. |
+| Seven new parts (`belt`, `tray`, `screen`, `hopper`, `ledger`, `cable`, `shutter`) | Rejected | Grouped by helper name; the shapes differ; `cable` is `k.wireSvg`; `shutter` cannot express breaker's lift and repeats `show()`; `tray`/`hopper` overlap `bin`, `belt` overlaps `lane`/`track` (round 1). |
+| One inset-slab primitive (211 uses in 73 files) | Deferred | Code tidy-up a reader does not see. |
+| Letter or number callouts on parts, keyed to the legend | Rejected | Short and language-free, but the reader still has to look things up in the legend, which is the problem this plan addresses. |
+| Light a part when its legend key is hovered or focused | Deferred | Helps, but only for a reader who knows to hover; words on the part help everyone, including the still preview images. A good follow-up. |
+| Name parts with `labelPlate` | Rejected | It draws rule lines and takes no words (`parts.mjs:36-43`); `plaque` and `sign` carry text. |
+| Seeded or recorded timelines for the word check | Deferred | Would make moving covers checkable, but needs a clock hook in every `live.ts`. §6 judges moving covers on screenshots instead. |
+| Pixel diffs of screenshots | Rejected | Every change here is meant to be visible; a diff would flag all of them. |
+| Widen every crowded machine's plate | Rejected as a default | A wider plate lowers the scale and every word shrinks. Used only for renderpath and swr. |
 
-## 5. Phase 1 table: parts to name
-
-Placement rule, applied in order; the first that fits is used:
-
-1. On the part's front face (the `y` face toward the reader), start-anchored 1.5 units from its
-   left edge, baseline 1.2 units above its bottom edge.
-2. If the word is wider than that face less 3 units, or the face is lower than the word's cap
-   height plus 2.4: on the part's top face along `x`, 1.5 units in from its front edge.
-3. Otherwise a `plaque` on the base plate directly in front of the part, as wide as the word plus
-   4 units.
-
-A word that still collides after rule 3 stops work on that machine and is reported; no other
-fallback is improvised.
+## 5. Phase 1: words to add
 
 | Machine | Part (legend key) | English | Spanish |
 | --- | --- | --- | --- |
-| async | Order desk | ORDER DESK | MOSTRADOR |
-| async | Kitchen range | KITCHEN | COCINA |
-| concurrency | Pans | PANS | SARTENES |
-| concurrency | Knobs | TIMERS | TEMPORIZADORES |
-| connpool | Hotels | HOTEL | HOTEL |
-| connpool | Booths | BOOTH | CASETA |
-| connpool | Terminal | DATABASE | BASE DE DATOS |
-| connpool | Ranks | CAB RANK | PARADA |
-| counter | Branches | BRANCH | SUCURSAL |
-| counter | Register (flat key) | REGISTER | REGISTRO |
-| featureflags | Stages | SERVER | SERVIDOR |
-| featureflags | Console | CONSOLE | CONSOLA |
-| hashring | Turntable | HASH RING | ANILLO |
-| hashring | Drum | MODULO | MÓDULO |
-| loadbalancing | Counters | SERVERS | SERVIDORES |
-| loadbalancing | Lanes | QUEUES | COLAS |
-| pagination | Folders | ROWS | FILAS |
-| pagination | Dial on the carriage | ROWS READ | FILAS LEÍDAS |
-| parallelism | Workbenches | CORE | NÚCLEO |
-| parallelism | Packing station | SERIAL | SERIAL |
-| probes | Inspector's board | INSPECTOR | INSPECTOR |
-| probes | Supply pipes (warehouse) | WAREHOUSE | ALMACÉN |
-| pubsub | Press | PUBLISHER | PUBLICADOR |
-| pubsub | Hub and tubes | BROKER | BROKER |
-| ratelimit | Coin tube | BUCKET | CUBETA |
-| retrystorm | Window | SERVER | SERVIDOR |
-| retrystorm | Waiting garden | BACKOFF | ESPERA |
-| rolling | Old version bays | OLD | VIEJA |
-| rolling | New version | NEW | NUEVA |
-| rolling | Readiness flag | READY | LISTO |
-| breaker | Operator positions | THREADS | HILOS |
-| breaker | Knife switch | BREAKER | INTERRUPTOR |
-| cache | Card rack | CACHE | CACHÉ |
-| cache | Archive chest | DATABASE | BASE DE DATOS |
-| eventloop | Conveyor | MACROTASKS | MACROTAREAS |
-| eventloop | Tray at the operator's hand | MICROTASKS | MICROTAREAS |
-| broadcast | Wires and gauges | already named (MSGS / VALUE, MAX); relay stations exempt (25 instances, no base) | — |
+| async | Order desk (raised) | CPU | CPU |
+| async | Kitchen range (flat) | DEPENDENCY | DEPENDENCIA |
+| concurrency | Pans (raised) | TASKS | TAREAS |
+| concurrency | Knobs (flat) | TIMERS | TIEMPOS |
+| connpool | Hotels (raised: instances) | INSTANCE | INSTANCIA |
+| connpool | Cabs at their rank (raised: connections) | POOL | POOL |
+| connpool | Booths (raised: connection setup) | SETUP | CONEXIÓN |
+| connpool | The terminal (raised: the database) | DATABASE | BASE DE DATOS |
+| counter | Counter wheels on the register (raised) | TOTAL | TOTAL |
+| featureflags | Stages (raised: app servers) | SERVERS | SERVIDORES |
+| featureflags | Console (flat) | CONSOLE | CONSOLA |
+| hashring | Turntable (raised: the hash ring) | HASH RING | ANILLO |
+| hashring | Drum (raised: modulo) | MODULO | MÓDULO |
+| loadbalancing | Counters (raised: servers) | SERVERS | SERVIDORES |
+| loadbalancing | Lanes (flat: queues) | QUEUES | COLAS |
+| pagination | Folder shelf, under the folders the live code inserts (raised) | ROWS | FILAS |
+| parallelism | Workbenches (raised: cores) | CORES | NÚCLEOS |
+| parallelism | Packing station (flat: the serial part) | SERIAL | SERIAL |
+| probes | Inspector's board (raised) | HEALTH | SALUD |
+| probes | Warehouse at the end of the supply pipes (flat) | SHARED DB | BD COMPARTIDA |
+| pubsub | Press (flat: the publisher) | PUBLISHER | PUBLICADOR |
+| pubsub | Hub (flat: the broker) | BROKER | BROKER |
+| ratelimit | Coin tube (raised: the bucket) | BUCKET | CUBETA |
+| retrystorm | Waiting garden (raised: backoff) | BACKOFF | ESPERA |
+| rolling | Feed rail under the six bays (raised) | INSTANCES | INSTANCIAS |
+| rolling | Readiness flag's pole base (flat) | READY | LISTO |
+| breaker | Operator positions (raised: the thread pool) | THREADS | HILOS |
+| breaker | Knife switch's base (flat) | BREAKER | INTERRUPTOR |
+| cache | Card rack (raised: the cache) | CACHE | CACHÉ |
+| cache | Archive chest (flat: the database) | DATABASE | BASE DE DATOS |
+| eventloop | Conveyor (flat: macrotask queue) | MACROTASKS | MACROTAREAS |
+| eventloop | Tray at the operator's hand (flat: microtask queue) | MICROTASKS | MICROTAREAS |
 
-Where a part repeats (connpool's hotels, featureflags' four stages, parallelism's benches), the
-word goes on the first instance from the left only.
-
-## 6. Phase 2 table: crowded machines
-
-| Machine | Problem | Decided change | Acceptance |
-| --- | --- | --- | --- |
-| kafkalog | Lag boards on the gantries cover the cars under them | Move each consumer's lag board off its gantry to the plate in front of the tracks, at the consumer's x, 6 units in front of the front track, with a 0.4-wide line up to the consumer's marker; the gantry posts stay | No car number covered at any sampled moment |
-| renderpath | Tags, tubes, dials and walker crowd one strip | Move the tube rack back 8 units (`RACK.y − 8` in `renderpath/shapes.ts`) and deepen the base plate by 8 | `check:words` reports no cut on tube labels; `text-size` passes |
-| swr | Four cache columns, cards, gauges and counters on one rack | Widen `COL_W` from 40 to 44 and the base plate by 12 in `x` | No pair or fixed cut; `text-size` passes |
-| decisions | The lying gate arm crosses PARSER | Move the gate's pivot post and arm to `GATE.x + 2`; PARSER stays end-anchored at the gate's right end | PARSER not cut at any sampled moment |
-| stacks | The undo/redo posts cross the DOCUMENT letters | Raise the document's letter strip above the posts' tops: `DOC_H` 30 → 40, letters at z 29–37, the DOCUMENT label 2 units above them | No document letter cut by a fixed part |
-| hedging | Rail bars cross PASS/PASE | Move the word to a `plaque` on the pass's top face, centred on the pass | No cut at any sampled moment |
-
-If a decided change fails its acceptance check, work on that machine stops and the failure is
-reported; the plan is revised before trying anything else.
-
-## 7. Detailed Implementation Plan
-
-### Phase 0: check tooling
-
-Files:
-- Create `tools/axe-check.cjs` (axe WCAG 2.2 A/AA on given lessons, English and Spanish, light
-  and dark, at 1100 and 390 px); add `axe-core` to `devDependencies` and the script
-  `check:a11y` to `package.json`.
-- Modify `tools/text-overlap.cjs`: sample at the moments in `TIMES` (default `1.5,4,8` seconds);
-  for each covered word, say whether the cover is fixed or inside a moved group; exit 1 on any
-  pair or any word cut or wholly hidden by a fixed part; list moving covers without failing.
-- Create `tools/part-names.cjs`: print, per lesson, the words drawn at first paint by the rule in
-  §1.
-
-Checks: run all three tools on all 86 lessons against a served build; record the baseline output
-in the commit message. `tsc` is not used: every lesson file starts with `// @ts-nocheck` and the
-kit is JavaScript, so it would check none of the changed code.
-
-### Phase 1: name the parts (§5)
-
-Files: `src/lessons/<slug>/figure.ts` for the 17 machines with words to add (broadcast needs
-none), plus `breaker/blade.ts` if a breaker word lands on the blade; the two preview images per
-machine in `workbench/collection/previews/`.
+A plural word for a group goes on the group's shared base; where there is none (connpool's
+hotels, featureflags' stages), on the instance with the lowest world x.
 
 Per machine, one commit:
-1. Add each word by the placement rule, sized by `k.textSize(P, 11.2, { width: WIDTH })`.
-2. Update the figure description in both languages.
-3. Build, then run on that lesson: `check:site`, `check:words`, `check:a11y`, and
-   `tools/text-size.cjs` (needed for its 11 px set and close-up numbers, which `check:site` does
-   not print).
-4. Take `tools/shot.cjs` screenshots before and after in light and dark, and look at both: the
-   change is meant to be visible, so the comparison is by eye for anything other than the new
-   words.
-5. Refresh the previews (`workbench/collection/previews.cjs`, one slug per run).
 
-### Phase 2: crowded machines (§6)
+1. Add the words by §3, in `src/lessons/<slug>/figure.ts` (breaker's switch base is drawn in
+   `breaker/figure.ts`, not `blade.ts`, so `blade.ts` is not touched).
+2. Update the figure description by §3.
+3. `pnpm build && pnpm preview`, then on that lesson: `pnpm check:site <url> <slug>`,
+   `pnpm check:words <url> <slug>`, `node tools/text-size.cjs <url> <slug>`, `pnpm check:a11y
+   <url> <slug>`.
+4. `SITE=<url> pnpm shot <slug> <out.png> [waitMs]` before and after the change, and look at both
+   (the tool takes the light scheme; the dark one is seen in the preview images of step 5).
+5. `CHROMIUM_PATH=… SITE=<url> pnpm previews <slug>`.
 
-Files: `src/lessons/{kafkalog,renderpath,swr,decisions,stacks,hedging}/figure.ts`, plus
-`renderpath/shapes.ts` for the tube rack and the matching `live.ts` where a moved part is
-animated (kafkalog's lag boards, decisions' gate arm); their previews.
+Done for the machine when the words are on screen next to their parts, no check fails, and no
+new word is listed by `check:words` as cut.
 
-Per machine, one commit, with steps 2 to 5 of Phase 1. A machine whose base plate changes also
-reruns `tools/text-size.cjs` and checks that every `plate.regions` box still fits the 285 × 285
-close-up.
+## 6. Phase 2: crowded machines
 
-### Phase 3: whole-collection check
+| Machine | Problem | Change | Files | Judged by |
+| --- | --- | --- | --- | --- |
+| kafkalog | Each track's lag board stands on its gantry in front of the track behind, covering its cars | Lay each lag board flat on its gantry's top beam (`face: "top"`), still inside its `data-bookmark` group | `kafkalog/figure.ts` | Three `pnpm shot` frames with `waitMs` 2000, 5000 and 9000: no car number hidden by a lag board. `live.ts` and the legend ("upper board = lag") stay valid. |
+| renderpath | Tags, tubes, dials and walker crowd one strip | `RACK.y` −8 in `renderpath/shapes.ts`; `PLATE.y` −116 → −124 and `PLATE.d` 98 → 106 | `renderpath/shapes.ts`, `renderpath/figure.ts` | No tube label listed as cut by a standing part; `text-size` passes |
+| swr | Keys, cards, gauges and counters crowd each column | `COL_W` 40 → 44 (columns +16 in x); `PLATE.w` 306 → 322, growing toward +x | `swr/figure.ts` | Every key ends at least 2 units before its counter; `text-size` passes |
+| hedging | Rail bars cross PASS/PASE on the pass's side face | Move the word to a `plaque` on the pass's top: `x` −98, `y` −12, `w` 18, `d` 6, `along: "x"`, at the machine's caption size; clear of the dial (y −47.5 to −28.5) and the tray (y 14 to 54) | `hedging/figure.ts` | The word is never crossed in three frames |
 
-Run `check:site`, `check:words`, `check:a11y` and `tools/text-size.cjs` on all 86 lessons. Done
-when all pass.
+Per machine, one commit, with steps 2 to 5 of Phase 1. If a change fails its check, that machine
+stops and is reported; the plan is revised before anything else is tried there.
 
-## 8. Risks
+## 7. Phase 0: check tooling (first)
 
-- **Scale:** deepening or widening a plate (renderpath, swr) lowers the figure's scale. Mitigation:
-  Phase 2 reruns `text-size` and the region check; a failure stops that machine (§6).
-- **Crowding from new words:** a word added to a small machine can collide. Mitigation: the
-  placement rule and the stop rule in §5.
-- **Live code:** moving kafkalog's lag boards and decisions' gate arm touches what `live.ts`
-  animates. Mitigation: the same commit updates `live.ts`; `check:site` loads the lesson and fails
-  on a console error.
-- **Sampling:** `check:words` at three moments can still miss a collision between them.
-  Mitigation: `TIMES` can be given more moments for the six §6 machines.
+Files:
+- Create `tools/axe-check.cjs`: axe-core injected with Playwright `addScriptTag`; rule tags
+  `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`; each given lesson in English and
+  Spanish, light and dark (emulated `prefers-color-scheme`), at 1100 and 390 px; prints each
+  violation; exits 1 on any. Add `axe-core` (pinned, 4.10.x) to `devDependencies`, the script
+  `check:a11y` to `package.json`, and the lockfile change.
+- Modify `tools/text-overlap.cjs`: an optional `TIMES` (seconds after the figure is scrolled into
+  view, default `1.5`, one page load per moment); each "cut" line says whether the covering shape
+  sits in a moved group (`moving`) or not (`standing`). The exit rule does not change: it fails
+  on overlapping pairs only, so `main` stays green.
+
+Check: run both on the 21 lessons in scope before Phase 1; record the output in the commit
+message (it is short: the axe run on these lessons reported no violation at `ebc0d39`).
+
+## 8. Risks and accepted covers
+
+- **Scale:** renderpath's and swr's larger plates lower their scale; Phase 2 reruns `text-size`.
+- **Crowding from new words:** the README's fallback order applies; a word that fits nowhere stops
+  that machine.
+- **"standing" is a guess:** the tool calls a shape moving when its group has a transform; some
+  standing parts are placed that way. The tag is a reading aid, not a gate.
+- **Accepted:** stacks — the undo and redo posts are thin lines crossing two DOCUMENT letters that
+  stay readable; moving them changes the figure's scale and the caret in `live.ts`. decisions —
+  the gate arm, when lowered, crosses PARSER's first letter; moving the pivot moves the slip's
+  stop (`live.ts:238`).
