@@ -2,7 +2,7 @@
 // A bank office: clerks walk between their desks and one big ledger card (the shared balance),
 // or a seat-booking board. Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 
@@ -179,14 +179,15 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A bank office on a base plate. In the middle stands a large ledger card with two digit counters: the balance, and what the balance should be. A key hangs on a hook beside it and a version stamp sits in the card's corner. At the right is a seat-booking board. Clerks walk from their desks at the front to the card, copy the balance onto a slip, walk back to work out the new balance, then walk back and write it. When two clerks hold the same old balance, one overwrites the other and the balance falls behind.",
-      "Una oficina bancaria sobre una placa. En el centro hay una gran tarjeta del libro contable con dos contadores de dígitos: el saldo y lo que el saldo debería ser. Al lado cuelga una llave de un gancho y en la esquina de la tarjeta hay un sello de versión. A la derecha hay un tablero de reserva de asientos. Los empleados caminan desde sus escritorios hasta la tarjeta, copian el saldo en una papeleta, vuelven a calcular el nuevo saldo y regresan a escribirlo. Cuando dos empleados tienen el mismo saldo viejo, uno sobrescribe al otro y el saldo se queda atrás.",
+      "A bank office on a base plate. In the middle stands a large ledger card with two digit counters: the balance, and what the balance should be. A key hangs on a hook beside it and a version stamp sits in the card's corner. At the right is a seat-booking board (SEATS). Clerks walk from their desks at the front to the card, copy the balance onto a slip, walk back to work out the new balance, then walk back and write it. When two clerks hold the same old balance, one overwrites the other and the balance falls behind.",
+      "Una oficina bancaria sobre una placa. En el centro hay una gran tarjeta del libro contable con dos contadores de dígitos: el saldo y lo que el saldo debería ser. Al lado cuelga una llave de un gancho y en la esquina de la tarjeta hay un sello de versión. A la derecha hay un tablero de reserva de asientos (ASIENTOS). Los empleados caminan desde sus escritorios hasta la tarjeta, copian el saldo en una papeleta, vuelven a calcular el nuevo saldo y regresan a escribirlo. Cuando dos empleados tienen el mismo saldo viejo, uno sobrescribe al otro y el saldo se queda atrás.",
     ),
     body: [
       plate(),
       hook(),
       ledger(),
       board(),
+      faceText(P, [BOARD.x + 3, BOARD.y + BOARD.d - 2.5, BOARD_Z], t("SEATS", "ASIENTOS"), { face: "top", size: 3, tone: "mid" }),
       `<g data-pins>${pins()}</g>`,
       `<g data-clerks></g>`,
       DESKS.map(desk).join(""),
