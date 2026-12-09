@@ -8,7 +8,7 @@
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
 import { t } from "../../../workbench/i18n.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { sphereOf, solidOf, frameAlong } from "../../../workbench/vendor-anatomy/kit/lathe.mjs";
 import { shorthand } from "../../lib/draw";
 
@@ -90,6 +90,7 @@ export const P = k.fitProjection(
 const { S, L, top } = shorthand(P);
 // Words on the machine come out at 11 px or more on a desktop (workbench/kit.mjs textSize; tools/text-size.cjs).
 const TOP = k.textSize(P, 11.2, { width: WIDTH, face: "top" });
+const TXT = k.textSize(P, 11.2, { width: WIDTH });
 
 // ---------- a pawn: one person ----------
 function pawn(x, y, z, s, tone = "mid") {
@@ -179,6 +180,8 @@ function desk() {
   out.push(`<path class="bar-fill" data-desk-bar d=""/>`);
   const [sx, sy] = SPINDLE;
   out.push(S(k.cylinder(sx, sy, 6.8, DESK_TOP, 2, P, 32, 0.4), { tone: "mid" }));
+  // the tray at the operator's right hand is the microtask queue: named on the desk top in front of it
+  out.push(faceText(P, [DESK.x + DESK.w - 2, DESK.y + DESK.d - 1.6, DESK_TOP], t("MICROTASKS", "MICROTAREAS"), { face: "top", size: TOP, tone: "mid", anchor: "end" }));
   return out.join("");
 }
 // Frames on the call-stack spindle, built bottom up; live code shows the first `depth` of them.
@@ -211,6 +214,8 @@ function belt() {
   for (let i = 0; i < BELT_SLOTS; i++) { const x = beltX(i) + 6.3; chev.push(top([x + 1.6, BELT_CY - 5], [x - 1.2, BELT_CY], BELT_TOP), top([x - 1.2, BELT_CY], [x + 1.6, BELT_CY + 5], BELT_TOP)); }
   out.push(L(chev.join(""), { tone: "faint" }));
   for (const y of [BELT.y - 1.6, BELT.y + BELT.d]) out.push(S(k.slabOf({ x: BELT.x, y, w: BELT.w, d: 1.6, r: 0.4 }, 0, BELT_TOP + 1, P, 2), { tone: "mid", crease: "none" }));
+  // the conveyor is the macrotask queue: named on its front rail, past the gate
+  out.push(faceText(P, [GATE_X + 7, BELT.y + BELT.d + 1.6, 1.6], t("MACROTASKS", "MACROTAREAS"), { size: TXT, tone: "mid" }));
   return out.join("");
 }
 // The gate at the head of the conveyor: down while the tray holds anything, up otherwise.
@@ -286,8 +291,8 @@ export function buildFigure() {
   return k.figureSvg({
     width: WIDTH,
     height: HEIGHT,
-    label: t("An event loop as a workshop. One operator stands behind one desk, the call stack: frames stack on a spindle at the left hand, the task being run sits in front, and the microtask tray (promise callbacks) is at the right hand. A conveyor of macrotasks (timer pucks, I/O tiles, CPU blocks) runs into the desk through a gate that stays down while the tray holds anything. Timers wait in a cabinet in front and slide onto the conveyor when due; a dial shows when. Behind a partition, four small helpers do file reads (Node's thread pool) and send finished reads down a channel into the conveyor's hopper. At the far left, a worker bench with its own helper can take CPU jobs, and a desk lamp with a cone shade should blink every 16 ms when the loop gets a chance to draw a frame.",
-      "Un bucle de eventos como taller. Un operador está detrás de un escritorio, la pila de llamadas: los marcos se apilan en un eje a su mano izquierda, la tarea en ejecución está al frente y la bandeja de microtareas (callbacks de promesas) está a su mano derecha. Una cinta de macrotareas (fichas de temporizador, placas de E/S, bloques de CPU) llega al escritorio pasando por una barrera que queda baja mientras la bandeja tenga algo. Los temporizadores esperan en un gabinete al frente y pasan a la cinta cuando vencen; un dial muestra cuándo. Detrás de una mampara, cuatro ayudantes pequeños leen archivos (el pool de hilos de Node) y mandan las lecturas terminadas por un canal hasta la tolva de la cinta. A la izquierda, un banco de worker con su propio ayudante puede tomar trabajos de CPU, y una lámpara con pantalla cónica debería parpadear cada 16 ms cuando el bucle tiene oportunidad de dibujar un cuadro."),
+    label: t("An event loop as a workshop. One operator stands behind one desk, the call stack: frames stack on a spindle at the left hand, the task being run sits in front, and the microtask tray (promise callbacks; MICROTASKS) is at the right hand. A conveyor (MACROTASKS) of macrotasks (timer pucks, I/O tiles, CPU blocks) runs into the desk through a gate that stays down while the tray holds anything. Timers wait in a cabinet in front and slide onto the conveyor when due; a dial shows when. Behind a partition, four small helpers do file reads (Node's thread pool) and send finished reads down a channel into the conveyor's hopper. At the far left, a worker bench with its own helper can take CPU jobs, and a desk lamp with a cone shade should blink every 16 ms when the loop gets a chance to draw a frame.",
+      "Un bucle de eventos como taller. Un operador está detrás de un escritorio, la pila de llamadas: los marcos se apilan en un eje a su mano izquierda, la tarea en ejecución está al frente y la bandeja de microtareas (callbacks de promesas; MICROTAREAS) está a su mano derecha. Una cinta (MACROTAREAS) de macrotareas (fichas de temporizador, placas de E/S, bloques de CPU) llega al escritorio pasando por una barrera que queda baja mientras la bandeja tenga algo. Los temporizadores esperan en un gabinete al frente y pasan a la cinta cuando vencen; un dial muestra cuándo. Detrás de una mampara, cuatro ayudantes pequeños leen archivos (el pool de hilos de Node) y mandan las lecturas terminadas por un canal hasta la tolva de la cinta. A la izquierda, un banco de worker con su propio ayudante puede tomar trabajos de CPU, y una lámpara con pantalla cónica debería parpadear cada 16 ms cuando el bucle tiene oportunidad de dibujar un cuadro."),
     body: [
       plate(),
       helpers(),
