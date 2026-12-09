@@ -3,7 +3,7 @@
 // joined by a carriage on rails. Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
 import { t } from "../../../workbench/i18n.mjs";
-import { basePlate, rulerStrip, labelPlate, track, carriage as sled } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, track, carriage as sled, faceText } from "../../../workbench/parts.mjs";
 import { shorthand } from "../../lib/draw";
 
 export const WIDTH = 700;
@@ -95,6 +95,8 @@ function chest() {
   out.push(S(k.slabOf(k.insetPlan(CHEST, -2), CHEST_TOP, 3, P, 4, 0.8), { tone: "mid" }));
   out.push(L(k.planOutline(k.insetPlan(CHEST, 4), CHEST_TOP + 3, P), { tone: "faint" }));
   out.push(D(k.corners(CHEST, 4).map(([x, y]) => at([x, y, CHEST_TOP + 3])), { size: 0.45 }));
+  // what the chest stands for, on its blank right side
+  out.push(faceText(P, [CHEST.x + CHEST.w, FACE_Y - 6, 40], t("DATABASE", "BASE DE DATOS"), { face: "x", size: 3, tone: "mid" }));
   // Face frame: the recess every drawer sits in.
   out.push(L(DRAWERS.map((d) => faceY(d.x0 - 0.8, d.x0 + DRAWER.w + 0.8, FACE_Y, d.z0 - 0.8, d.z0 + DRAWER.h + 0.8)).join(""), { tone: "lo" }));
   return out.join("");
@@ -175,6 +177,7 @@ function rack() {
   const lip = { x: 4, y: 8, w: 130, d: 4, r: 1 };
   out.push(S(k.slabOf(lip, FRONT.z, 6, P, 3, 0.4), { tone: "mid" }));
   out.push(D(COLS.map((cx) => at([cx, 10, FRONT.z + 6])), { size: 0.4, tone: "lo" }));
+  out.push(faceText(P, [lip.x + 3, lip.y + lip.d, FRONT.z + 1.6], t("CACHE", "CACHÉ"), { size: 3, tone: "mid" }));
   return out.join("");
 }
 
@@ -218,8 +221,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A records office on a base plate. On the left, an archive chest with eight drawers holds every record but is slow to reach. On the right, a card rack with twelve slots holds copies of recently used records. A carriage on rails carries a copy from the archive to the rack. A push button at the front asks for a record; if its card is in the rack it is answered at once, otherwise the carriage fetches it.",
-      "Una oficina de registros sobre una placa base. A la izquierda, un archivo de ocho cajones guarda todos los registros, pero llegar a ellos es lento. A la derecha, un estante de fichas con doce lugares guarda copias de los registros usados hace poco. Un carro sobre rieles lleva una copia del archivo al estante. Un botón al frente pide un registro; si su ficha está en el estante se responde de inmediato, si no, el carro va a buscarla."),
+      "A records office on a base plate. On the left, an archive chest (DATABASE) with eight drawers holds every record but is slow to reach. On the right, a card rack (CACHE) with twelve slots holds copies of recently used records. A carriage on rails carries a copy from the archive to the rack. A push button at the front asks for a record; if its card is in the rack it is answered at once, otherwise the carriage fetches it.",
+      "Una oficina de registros sobre una placa base. A la izquierda, un archivo (BASE DE DATOS) de ocho cajones guarda todos los registros, pero llegar a ellos es lento. A la derecha, un estante de fichas (CACHÉ) con doce lugares guarda copias de los registros usados hace poco. Un carro sobre rieles lleva una copia del archivo al estante. Un botón al frente pide un registro; si su ficha está en el estante se responde de inmediato, si no, el carro va a buscarla."),
     body: [
       plate(),
       clock(),
