@@ -32,11 +32,11 @@ export const CABIN = { w: 20, d: 12, h: 10, y: 64 };
 export const CABIN_X = [-40, -10, 20, 50, 80, 110];
 // Bookmark gantry: two posts either side of the track, a cross beam, and two boards over the next car to read:
 // the committed offset (lower) and the track's lag, the cars from here to the newest one (upper).
-export const GANTRY = { half: 8.5, h: 27, board: { x0: -4, w: 26, z: 13, h: 6 }, lag: { z: 19.6, h: 6 } };   // boards wide enough for "LAG 120" at 9 px
+export const GANTRY = { half: 8.5, h: 27, board: { x0: -4, w: 26, z: 13, h: 6 }, lag: { d: 7 } };   // boards wide enough for "LAG 120" at 9 px; the lag board lies on the top
 export const MAST = { dx: -6, dy: 3, top: 22 };   // the cabin's wire mast
 
 export const P = k.fitProjection(
-  [...k.boxCorners(PLATE, -PLATE_H - FOOT_H, 0), [SHED.x, SHED.y, SHED_H + 3], [DOCK.x + DOCK.w, DOCK.y, DOCK_H + 3], [TAIL_X + 22, TRACK_Y[0] - GANTRY.half, GANTRY.h]],
+  [...k.boxCorners(PLATE, -PLATE_H - FOOT_H, 0), [SHED.x, SHED.y, SHED_H + 3], [DOCK.x + DOCK.w, DOCK.y, DOCK_H + 3], [TAIL_X + 22, TRACK_Y[0] - GANTRY.half, GANTRY.h + 1.2]],
   WIDTH,
   HEIGHT,
   { pad: 22, azimuth: 50 },
@@ -89,9 +89,10 @@ function bookmark(y, index) {
   const beam = S(k.slabOf({ x: -1.2, y: y - G.half - 1, w: 2.4, d: G.half * 2 + 2, r: 0.4 }, G.h - 1.6, 1.6, P, 2, 0.3), { tone: "mid" });
   const board = S(k.slabOf({ x: B.x0, y: y - 0.6, w: B.w, d: 1.2, r: 0.3 }, B.z, B.h, P, 2), { tone: "hi", crease: "lo" })
     + k.faceTextSvg(k.sideMatrix([B.x0 + B.w / 2, y + 0.6], B.z + 1.1, P, "left"), "0", { size: 4.2, tone: "hi", anchor: "middle" }).replace("<text ", "<text data-num ");
-  // The lag board stays up even when the bookmark sits inside the shed: lag is what the reader needs then.
-  const lag = S(k.slabOf({ x: B.x0, y: y - 0.6, w: B.w, d: 1.2, r: 0.3 }, G.lag.z, G.lag.h, P, 2), { tone: "mid", crease: "lo" })
-    + k.faceTextSvg(k.sideMatrix([B.x0 + B.w / 2, y + 0.6], G.lag.z + 1.2, P, "left"), "LAG 0", { size: 3.5, tone: "hi", anchor: "middle" }).replace("<text ", "<text data-lag ");
+  // The lag board stays up even when the bookmark sits inside the shed: lag is what the reader needs then. It lies
+  // flat on the gantry's top, so it no longer stands in front of the cars on the track behind.
+  const lag = S(k.slabOf({ x: B.x0, y: y - G.lag.d / 2, w: B.w, d: G.lag.d, r: 0.4 }, G.h, 1.2, P, 2), { tone: "mid", crease: "lo" })
+    + k.faceTextSvg(k.topMatrix([B.x0 + B.w / 2, y + 1.8], G.h + 1.2, P, "x"), "LAG 0", { size: 3.5, tone: "hi", anchor: "middle" }).replace("<text ", "<text data-lag ");
   return `<g data-bookmark="${index}">${post(y - G.half)}${beam}${lag}<g data-flag>${board}</g>${post(y + G.half)}${D([at([0, y + G.half, G.h])], { size: 0.5, tone: "lo" })}</g>`;
 }
 
@@ -158,8 +159,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A rail yard on a base plate. Up to four parallel tracks are the partitions of a topic. At the right, a loading dock and a transfer table couple each new numbered car (a record) to the near end of one track, pushing the older cars back towards an archive shed at the left, where they are kept. Along the front stand up to six reading cabins: the consumers of one group. An overhead wire runs from each cabin's mast to the bookmark gantry on every track it owns; the gantry's lower board shows the committed offset and its upper board the track's lag, the cars between the bookmark and the newest car. Every car carries its offset on a number plate; the car being read lights up.",
-      "Un patio de maniobras sobre una placa base. Hasta cuatro vías paralelas son las particiones de un topic. A la derecha, un muelle de carga y un carro transbordador enganchan cada vagón nuevo numerado (un registro) al extremo cercano de una vía, empujando los vagones más viejos hacia un cobertizo de archivo a la izquierda, donde se guardan. Al frente hay hasta seis cabinas de lectura: los consumidores de un grupo. Un cable aéreo va del mástil de cada cabina al pórtico del marcador en cada vía que le pertenece; el tablero inferior del pórtico muestra el offset confirmado y el superior, el lag de la vía: los vagones entre el marcador y el más nuevo. Cada vagón lleva su offset en una placa numerada; el vagón que se está leyendo se ilumina."),
+      "A rail yard on a base plate. Up to four parallel tracks are the partitions of a topic. At the right, a loading dock and a transfer table couple each new numbered car (a record) to the near end of one track, pushing the older cars back towards an archive shed at the left, where they are kept. Along the front stand up to six reading cabins: the consumers of one group. An overhead wire runs from each cabin's mast to the bookmark gantry on every track it owns; the gantry's lower board shows the committed offset and the board lying on its top the track's lag, the cars between the bookmark and the newest car. Every car carries its offset on a number plate; the car being read lights up.",
+      "Un patio de maniobras sobre una placa base. Hasta cuatro vías paralelas son las particiones de un topic. A la derecha, un muelle de carga y un carro transbordador enganchan cada vagón nuevo numerado (un registro) al extremo cercano de una vía, empujando los vagones más viejos hacia un cobertizo de archivo a la izquierda, donde se guardan. Al frente hay hasta seis cabinas de lectura: los consumidores de un grupo. Un cable aéreo va del mástil de cada cabina al pórtico del marcador en cada vía que le pertenece; el tablero inferior del pórtico muestra el offset confirmado y el que está acostado en su tope, el lag de la vía: los vagones entre el marcador y el más nuevo. Cada vagón lleva su offset en una placa numerada; el vagón que se está leyendo se ilumina."),
     body: [
       plate(),
       pads(),
