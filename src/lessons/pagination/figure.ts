@@ -2,7 +2,7 @@
 // A filing machine: folders on a long rail, newest at the left, and a reader carriage that fetches one page at a time.
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy) through the shared workbench layer.
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip, labelPlate, track, carriage as sled } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, track, carriage as sled, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 import { needlePath } from "./sim";
@@ -45,7 +45,9 @@ function plate() {
 
 // The folder rail (the kit's track): two bars on a low bed.
 function folderRail() {
-  return track(P, { x0: RAIL_FROM, x1: RAIL_TO, y: -11, d: 22, bed: 1.2, bar: { d: 3, h: RAIL_Z - 1.2 }, stops: false });
+  return track(P, { x0: RAIL_FROM, x1: RAIL_TO, y: -11, d: 22, bed: 1.2, bar: { d: 3, h: RAIL_Z - 1.2 }, stops: false })
+    // the folders are the table's rows: named on the plate in front of the rail's old end, where the carriage seldom parks
+    + faceText(P, [RAIL_TO - 40, 21, 0], t("ROWS", "FILAS"), { face: "top", size: 3, tone: "mid" });
 }
 
 // The feed: a hopper at the newest end where new folders come in.
@@ -120,8 +122,8 @@ export function buildFigure() {
   return k.figureSvg({
     width: WIDTH,
     height: HEIGHT,
-    label: t("A filing machine. Folders stand on a long rail, newest at the left, where a feed hopper adds new ones and pushes the rest along; old folders slide into a bin at the right. A reader carriage on a front rail fetches one page of folders at a time. In offset mode it starts from the newest folder every time and steps past every folder it skips, counted on its dial. In cursor mode a clip marks where the last page ended and the carriage goes straight there.",
-      "Un archivador. Las carpetas están paradas sobre un riel largo, la más nueva a la izquierda, donde una tolva de entrada agrega carpetas nuevas y empuja al resto; las carpetas viejas se deslizan a un cajón a la derecha. Un carro lector sobre un riel delantero trae una página de carpetas a la vez. En modo offset empieza cada vez desde la carpeta más nueva y pasa por cada carpeta que se salta, contadas en su dial. En modo cursor un clip marca dónde terminó la última página y el carro va directo ahí."),
+    label: t("A filing machine. Folders (ROWS) stand on a long rail, newest at the left, where a feed hopper adds new ones and pushes the rest along; old folders slide into a bin at the right. A reader carriage on a front rail fetches one page of folders at a time. In offset mode it starts from the newest folder every time and steps past every folder it skips, counted on its dial. In cursor mode a clip marks where the last page ended and the carriage goes straight there.",
+      "Un archivador. Las carpetas (FILAS) están paradas sobre un riel largo, la más nueva a la izquierda, donde una tolva de entrada agrega carpetas nuevas y empuja al resto; las carpetas viejas se deslizan a un cajón a la derecha. Un carro lector sobre un riel delantero trae una página de carpetas a la vez. En modo offset empieza cada vez desde la carpeta más nueva y pasa por cada carpeta que se salta, contadas en su dial. En modo cursor un clip marca dónde terminó la última página y el carro va directo ahí."),
     body: [
       plate(),
       folderRail(),
