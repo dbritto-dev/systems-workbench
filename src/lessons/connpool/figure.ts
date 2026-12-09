@@ -8,7 +8,7 @@
 //   lamps on the terminal (pooler mode): the 20 server connections a shared pooler keeps
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate } from "../../../workbench/parts.mjs";
+import { basePlate, faceText } from "../../../workbench/parts.mjs";
 import { digitPath, counterCells, digitsOf } from "../../../workbench/digits.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
@@ -77,6 +77,7 @@ function terminal() {
   for (let n = 0; n < 3; n++) { const x0 = 60 + n * 9; doors.push(k.faceRectY(P, x0, x0 + 7.2, f, 0.6, 12)); doors.push(k.segment([x0 + 3.6, f, 0.6], [x0 + 3.6, f, 12], P)); }
   out.push(S(k.slabOf(TERM, 0, TERM_H, P, 4, 0.6), { tone: "mid", inner: L(doors.join(""), { tone: "lo" }) }));
   out.push(L(k.planOutline(k.insetPlan(TERM, 2.2), TERM_H, P), { tone: "faint" }));
+  out.push(faceText(P, [TERM.x + 4, f - 3.2, TERM_H], t("DATABASE", "BASE DE DATOS"), { face: "top", size: 3, tone: "mid" }));
   out.push(S(k.slabOf({ x: 57, y: f, w: 33, d: 3.4, r: 0.4 }, 12.6, 1.4, P, 2), { tone: "hi", crease: "lo" }));   // canopy over the doors
   // The permit board: one cell per connection the database allows (max_connections = 60).
   const board = { x: -90, z0: 3, z1: 20.4 };
@@ -104,8 +105,8 @@ function terminal() {
   const g = GAUGE;
   out.push(S(k.slabOf({ x: g.x - 9.5, y: g.y - 8.5, w: 19, d: 17, r: 1.5 }, TERM_H, 0.8, P, 3), { tone: "hi", crease: "lo" }));
   out.push(S(k.cylinder(g.x, g.y, g.r, TERM_H + 0.8, 0.8, P, 40, 0.3), { tone: "hi", crease: "lo" }));
-  const t = k.radialTicks(g.x, g.y, g.r - 0.8, 12, 4, g.z, [1, 2], P, NEEDLE_SPAN[0], NEEDLE_SPAN[1] - NEEDLE_SPAN[0]);
-  out.push(L(t.minor, { tone: "lo" }) + L(t.major, { tone: "mid" }));
+  const ticks = k.radialTicks(g.x, g.y, g.r - 0.8, 12, 4, g.z, [1, 2], P, NEEDLE_SPAN[0], NEEDLE_SPAN[1] - NEEDLE_SPAN[0]);
+  out.push(L(ticks.minor, { tone: "lo" }) + L(ticks.major, { tone: "mid" }));
   out.push(`<path class="needle" data-needle d=""/>`);
   out.push(S(k.cylinder(g.x, g.y, 1, g.z, 0.7, P, 14), { tone: "mid", crease: "none" }));
   return out.join("");
@@ -153,6 +154,8 @@ function hotel(cx, j) {
   out.push(L(k.planOutline(k.insetPlan(h, 1.4), HOTEL.h, P), { tone: "faint" }));
   out.push(S(k.slabOf({ x: h.x + 0.8, y: f, w: 7, d: 3, r: 0.4 }, 8.6, 1, P, 2), { tone: "mid", crease: "none" }));   // canopy over the door
   out.push(counter(COUNTERS.wait[j], "wait" + j, 0));
+  // the first hotel says what every hotel is
+  if (j === 0) out.push(faceText(P, [h.x + 0.8, f - 2.4, HOTEL.h], t("INSTANCE", "INSTANCIA"), { face: "top", size: 3, tone: "mid" }));
   return out.join("");
 }
 
@@ -204,8 +207,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label:
-      t("A taxi rank model of connection pooling. Along the front, up to four hotels (app instances) each have a rank of parked cabs (its connection pool) and a queue of passengers (requests). A road runs from each hotel back to an airport terminal (the database). A cab at the terminal kerb is a query running; the board on the terminal front has one cell per connection the database allows, filled for every cab that exists. A booth at the end of each road registers new cabs, a lay-by holds cabs waiting on an outside call, and a fenced lot behind each hotel collects cabs that were never returned. A gauge on the roof shows how much slower each query runs.",
-        "Un modelo de pool de conexiones como una parada de taxis. Al frente, hasta cuatro hoteles (instancias de la app) tienen cada uno una parada de taxis estacionados (su pool de conexiones) y una fila de pasajeros (solicitudes). Un camino va de cada hotel hasta una terminal de aeropuerto (la base de datos). Un taxi en el frente de la terminal es una consulta corriendo; el tablero del frente de la terminal tiene una celda por cada conexión que permite la base de datos, llena por cada taxi que existe. Una caseta al final de cada camino registra los taxis nuevos, una bahía retiene taxis que esperan una llamada externa, y un estacionamiento cercado detrás de cada hotel junta los taxis que nunca se devolvieron. Un indicador en el techo muestra cuánto más lenta corre cada consulta."),
+      t("A taxi rank model of connection pooling. Along the front, up to four hotels (app instances; the first is marked INSTANCE) each have a rank of parked cabs (its connection pool) and a queue of passengers (requests). A road runs from each hotel back to an airport terminal (the database, marked DATABASE). A cab at the terminal kerb is a query running; the board on the terminal front has one cell per connection the database allows, filled for every cab that exists. A booth at the end of each road registers new cabs, a lay-by holds cabs waiting on an outside call, and a fenced lot behind each hotel collects cabs that were never returned. A gauge on the roof shows how much slower each query runs.",
+        "Un modelo de pool de conexiones como una parada de taxis. Al frente, hasta cuatro hoteles (instancias de la app; el primero dice INSTANCIA) tienen cada uno una parada de taxis estacionados (su pool de conexiones) y una fila de pasajeros (solicitudes). Un camino va de cada hotel hasta una terminal de aeropuerto (la base de datos, que dice BASE DE DATOS). Un taxi en el frente de la terminal es una consulta corriendo; el tablero del frente de la terminal tiene una celda por cada conexión que permite la base de datos, llena por cada taxi que existe. Una caseta al final de cada camino registra los taxis nuevos, una bahía retiene taxis que esperan una llamada externa, y un estacionamiento cercado detrás de cada hotel junta los taxis que nunca se devolvieron. Un indicador en el techo muestra cuánto más lenta corre cada consulta."),
     body: [
       basePlate(P, PLATE, { height: PLATE_H, foot: FOOT_H }),
       terminal(),
