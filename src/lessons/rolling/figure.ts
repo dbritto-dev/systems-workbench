@@ -2,7 +2,7 @@
 // The module yard: six service bays (plus two spare positions) on a feed rail, a distributor,
 // and a gantry crane that swaps one module at a time. Built with the Anatomy kit (MIT).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 import { RD } from "./sim";
@@ -122,6 +122,8 @@ function socket(i) {
   let out = S(k.slabOf(plan, 0, SOCKET_TOP, P, 4, 0.5), { tone: spare ? "lo" : "mid" });
   out += L(k.planOutline({ x: cx - 11, y: ROW_Y - 13, w: 22, d: 26, r: 1.4 }, SOCKET_TOP, P, 3), { tone: spare ? "faint" : "lo" });
   out += D([at([cx - 11, ROW_Y + 14.5, SOCKET_TOP]), at([cx + 11, ROW_Y + 14.5, SOCKET_TOP])], { size: 0.35, tone: "lo" });
+  // each bay holds one instance of the service: the first bay says so on the plate in front of the feed rail
+  if (i === 0) out += faceText(P, [cx - 12, FEED_Y + 12, 0], t("INSTANCE", "INSTANCIA"), { face: "top", size: 3, tone: "mid" });
   return out;
 }
 
@@ -227,8 +229,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A module yard on a base plate. Six service bays stand in a row, with two spare positions at the end. A distributor at the left sends requests along a feed rail to any bay whose readiness flag is up. A gantry crane runs on rails over the row; during a rollout it pulls one old module out at a time, drops it in a bin, and lowers a new module from the supply stand into a free bay. A new module warms up before its flag rises.",
-      "Un patio de módulos sobre una base. Seis bahías de servicio en fila, con dos posiciones de repuesto al final. Un distribuidor a la izquierda manda las solicitudes por un riel de alimentación a cualquier bahía con la bandera de disponibilidad levantada. Una grúa pórtico corre sobre rieles encima de la fila; durante un despliegue saca un módulo viejo a la vez, lo tira en un contenedor y baja un módulo nuevo desde el soporte de suministro a una bahía libre. Un módulo nuevo se calienta antes de que suba su bandera."),
+      "A module yard on a base plate. Six service bays stand in a row, each holding one instance of the service (the first bay is marked INSTANCE), with two spare positions at the end. A distributor at the left sends requests along a feed rail to any bay whose readiness flag is up. A gantry crane runs on rails over the row; during a rollout it pulls one old module out at a time, drops it in a bin, and lowers a new module from the supply stand into a free bay. A new module warms up before its flag rises.",
+      "Un patio de módulos sobre una base. Seis bahías de servicio en fila, cada una con una instancia del servicio (la primera dice INSTANCIA), con dos posiciones de repuesto al final. Un distribuidor a la izquierda manda las solicitudes por un riel de alimentación a cualquier bahía con la bandera de disponibilidad levantada. Una grúa pórtico corre sobre rieles encima de la fila; durante un despliegue saca un módulo viejo a la vez, lo tira en un contenedor y baja un módulo nuevo desde el soporte de suministro a una bahía libre. Un módulo nuevo se calienta antes de que suba su bandera."),
     body: [
       plate(),
       intake(),
