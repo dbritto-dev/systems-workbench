@@ -159,8 +159,8 @@ function undoRedo(state) {
     const base = { x: p.x - 2, y: p.y - 2, w: p.w + 4, d: p.d + 5, r: 1.6 };
     out.push(S(k.slabOf(base, 0, UR_BASE_H, P, 3, 0.4), { tone: "mid" }));
     out.push(text(p.cx, base.y + base.d, 0.9, i ? bi("REDO", "REHACER") : bi("UNDO", "DESHACER"), { size: 2.7, tone: "mid", anchor: "middle" }));
-    out.push(S(k.cylinder(p.x - 0.4, p.y - 0.4, 0.8, UR_BASE_H, urZ(UR_LIMIT) + 1 - UR_BASE_H, P, 12), { tone: "mid", crease: "none" }));
-    out.push(S(k.cylinder(p.x + p.w + 0.4, p.y - 0.4, 0.8, UR_BASE_H, urZ(UR_LIMIT) + 1 - UR_BASE_H, P, 12), { tone: "mid", crease: "none" }));
+    out.push(S(k.cylinder(p.x - 0.4, p.y + p.d / 2, 0.8, UR_BASE_H, urZ(UR_LIMIT) + 1 - UR_BASE_H, P, 12), { tone: "mid", crease: "none" }));
+    out.push(S(k.cylinder(p.x + p.w + 0.4, p.y + p.d / 2, 0.8, UR_BASE_H, urZ(UR_LIMIT) + 1 - UR_BASE_H, P, 12), { tone: "mid", crease: "none" }));
     const pile = i ? state.redo : state.undo;
     for (let s = 0; s < UR_LIMIT; s++) out.push(`<g class="wb-lit-group" data-ur-slot="${i}-${s}" transform="${k.translateAlong(P, [0, 0, urZ(s)])}"${hidden(s < pile.length)}>${letterPlate(i, pile[s] || "", false, `data-ur-label="${i}-${s}"`)}</g>`);
   });
