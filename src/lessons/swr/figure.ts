@@ -14,16 +14,16 @@ import { shorthand } from "../../lib/draw";
 export const WIDTH = 700;
 export const HEIGHT = 400;
 
-const PLATE = { x: -176, y: -100, w: 306, d: 122, r: 8 };
+const PLATE = { x: -176, y: -100, w: 322, d: 122, r: 8 };
 const PLATE_H = 12, FOOT_H = 5;
 
 // Four columns: the cache's holders (keys) in front, the server's drawers (resources) behind, the network between.
 export const COLS = 4;
-// Columns wide enough for a query key like ['user', 1] at 9 px.
-const COL_W = 40, COL_GAP = 3, X0 = -46;
+// Columns wide enough for a query key like ['user', 1] at 9 px, with room before the IN USE counter.
+const COL_W = 44, COL_GAP = 3, X0 = -46;
 export const colX = (i) => X0 + i * (COL_W + COL_GAP);          // left edge
 export const colMid = (i) => colX(i) + COL_W / 2;
-const X1 = colX(COLS - 1) + COL_W;                              // 114
+const X1 = colX(COLS - 1) + COL_W;                              // 139
 
 // The server cabinet at the back.
 const SERVER = { x: X0 - 2, y: -92, w: X1 - X0 + 4, d: 22, r: 1.5 };
