@@ -1,4 +1,4 @@
-Status: open (churn; waiting on the owner's decision)
+Status: accepted at churn by the owner (open findings kept; resolved during implementation)
 
 # Goldfish Annotated Review Report
 

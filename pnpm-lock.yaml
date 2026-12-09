@@ -184,6 +184,9 @@ importers:
       astryx-astro:
         specifier: github:dbritto-dev/astryx-astro#bb441773687b1ea8daf5445f7fa0ef37a4ed872e&path:/packages/astryx-astro
         version: git+https://github.com/dbritto-dev/astryx-astro.git#bb441773687b1ea8daf5445f7fa0ef37a4ed872e&path:/packages/astryx-astro(astro@7.4.4(@types/node@24.19.2)(yaml@2.9.1))
+      axe-core:
+        specifier: 4.10.3
+        version: 4.10.3
       playwright:
         specifier: ^1.47.0
         version: 1.64.1
@@ -880,6 +883,10 @@ packages:
     version: 0.1.0
     peerDependencies:
       astro: ^7.0.0
+
+  axe-core@4.10.3:
+    resolution: {integrity: sha512-Xm7bpRXnDSX2YE2YFfBk2FnF0ep6tmG7xPh8iHee8MIcrgq762Nkce856dYtJYLkuIoYZvGfTs/PbZhideTcEg==}
+    engines: {node: '>=4'}
 
   axobject-query@4.1.0:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
@@ -2244,6 +2251,8 @@ snapshots:
       lucide-static: 1.70.0
       temporal-polyfill: 1.0.6
       ultrahtml: 1.7.0
+
+  axe-core@4.10.3: {}
 
   axobject-query@4.1.0: {}
 

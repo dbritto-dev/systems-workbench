@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check:site": "node tools/site-check.cjs",
     "check:words": "node tools/text-overlap.cjs",
+    "check:a11y": "node tools/axe-check.cjs",
     "previews": "node workbench/collection/previews.cjs",
     "shot": "node tools/shot.cjs"
   },
@@ -19,6 +20,7 @@
     "@fontsource/source-sans-3": "^5.3.1",
     "astro": "^7.4.4",
     "astryx-astro": "github:dbritto-dev/astryx-astro#bb441773687b1ea8daf5445f7fa0ef37a4ed872e&path:/packages/astryx-astro",
+    "axe-core": "4.10.3",
     "playwright": "^1.47.0",
     "sharp": "^0.33.5"
   },
