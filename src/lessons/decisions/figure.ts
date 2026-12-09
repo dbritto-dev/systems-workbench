@@ -39,10 +39,13 @@ export const TILES = TILE.cols * TILE.rows;
 // the reply slip, and where it goes: the gate, then the tray
 export const SLIP = { w: 30, h: 12 };
 export const SLIP_AT = [-112, 2, DESK_H];          // left edge, face plane y, bottom
-const GATE = { x: -69.5, y: -9, w: 17, d: 6, r: 0.6 };   // wide enough for PARSER at 9 px
+// The arm's pivot (and where the slip stops) stays at x −61; the gate block, wide enough for PARSER at 9 px, runs to
+// the right of it, so the arm, lowered across the path, falls left of the word instead of across it.
+export const GATE_X = -61;
+const GATE = { x: GATE_X - 1.5, y: -9, w: 17, d: 6, r: 0.6 };
 const GATE_H = 5;
-export const GATE_X = GATE.x + GATE.w / 2, GATE_Y = GATE.y + 3;
-const TRAY = { x: -51, y: -6, w: 35, d: 16, r: 0.8 };
+export const GATE_Y = GATE.y + 3;
+const TRAY = { x: -43, y: -6, w: 35, d: 16, r: 0.8 };
 export const TRAY_AT = [TRAY.x + 2.5, 2, DESK_H + 1.2];
 
 // ---------- the sorting desk, on the right ----------
