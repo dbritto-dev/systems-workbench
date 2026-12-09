@@ -143,11 +143,11 @@ function cache() {
     out.push(D([at([gx, GAUGE.y, GAUGE.z + GAUGE.h])], { size: 0.5, tone: "hi" }));
     out.push(text(gx - GAUGE.r - 0.6, RACK_FACE - 0.5, BASE_H, t("FRESH", "FRESCO"), 2, { face: "top" }));
     // the lip: the query key, and how many tiles use it
-    out.push(faceText(P, [x + 1.6, RACK_FACE, 8], "", { size: 2.5, tone: "hi", attr: `data-key="${i}"` }));
+    out.push(faceText(P, [x + 1, RACK_FACE, 8], "", { size: 2.5, tone: "hi", attr: `data-key="${i}"` }));
     out.push(`<g data-inuse="${i}">${text(x + 1.6, RACK_FACE, 1.2, t("IN USE", "EN USO"), 2)}</g>`);
     // the gc countdown: printed in its place while nobody uses the key
     out.push(faceText(P, [x + 1.6, RACK_FACE, 1.2], "", { size: 2, tone: "hi", attr: `data-gc="${i}"` }));
-    out.push(digitCounter(P, { x: x + COL_W - 10.6, y: RACK_FACE, z: 0.9, count: 2, w: 3.9, h: 5.2, gap: 0.5, pad: 0.6, name: "use" + i }));
+    out.push(digitCounter(P, { x: x + COL_W - 10.1, y: RACK_FACE, z: 0.9, count: 2, w: 3.9, h: 5.2, gap: 0.5, pad: 0.6, name: "use" + i }));
   }
   out.push(L(k.lineOnTop([X0 - COL_GAP / 2, RACK.y + 1.6], [X0 - COL_GAP / 2, RACK_FACE - 1.6], BASE_H, P), { tone: "lo" }));
   out.push(text(CACHE_X + 2.6, RACK.y + 5, BASE_H, t("CACHE", "CACHÉ"), 3, { face: "top", tone: "hi" }));
