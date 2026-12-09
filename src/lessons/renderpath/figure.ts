@@ -15,7 +15,7 @@ import { FIRST_SCREEN, VIEW } from "./sim";
 export const WIDTH = 700;
 export const HEIGHT = 400;
 
-const PLATE = { x: -184, y: -116, w: 296, d: 98, r: 8 };
+const PLATE = { x: -184, y: -124, w: 296, d: 106, r: 8 };
 const PLATE_H = 12, FOOT_H = 5;
 
 // ---------- the HTML strip ----------
