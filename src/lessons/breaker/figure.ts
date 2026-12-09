@@ -4,7 +4,7 @@
 // (a call to the supplier). The trunk runs through a knife-switch circuit breaker to the supplier's
 // exchange cabinet. Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 import { bladeSvg } from "./blade";
@@ -149,6 +149,8 @@ function shelf() {
     const t = k.radialTicks(o.cx, DIAL.y, DIAL.r - 0.9, 8, 2, DIAL.z, [0.7, 1.3], P);
     out.push(L(t.minor, { tone: "lo" }), L(t.major, { tone: "mid" }));
   });
+  // the six positions are the thread pool: named on the shelf front, under the slot marks
+  out.push(faceText(P, [SHELF.x + 6, front, 1.4], t("THREADS", "HILOS"), { size: 3, tone: "mid" }));
   return out.join("");
 }
 
@@ -201,6 +203,7 @@ const FRONT_PLATES = () => S(k.slabOf({ x: 45, y: -19.2, w: 6, d: 1.4, r: 0.3 },
 function breakerDials() {
   const out = [];
   out.push(S(k.slabOf(DIALS, 0, 6, P, 3, 0.5), { tone: "mid" }));
+  out.push(faceText(P, [DIALS.x + 3, DIALS.y + DIALS.d, 1.4], t("BREAKER", "INTERRUPTOR"), { size: 3, tone: "mid" }));
   for (const dial of [FAIL_DIAL, COOL_DIAL]) {
     const [x, y] = dial.c;
     out.push(S(k.cylinder(x, y, dial.r, 6, DIAL_TOP - 6, P, 40, 0.4), { tone: "hi", crease: "lo" }));
@@ -227,8 +230,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A telephone switchboard on a base plate. Six operator positions at the keyshelf each have a cord: plugged into the lower row for work done in-house, or into the upper trunk row to call a supplier's exchange at the back. Lamps at the top show calls waiting. The trunk runs through a knife-switch circuit breaker with a failure dial and a cooldown dial; when it opens, a shutter drops over the trunk jacks. A knob on the shelf sets the timeout.",
-      "Un conmutador telefónico sobre una placa base. Seis puestos de operador en la repisa de llaves tienen cada uno un cordón: conectado a la fila de abajo para el trabajo que se hace en casa, o a la fila troncal de arriba para llamar a la central de un proveedor al fondo. Las lámparas de arriba muestran las llamadas en espera. La troncal pasa por un interruptor de cuchilla con un reloj de fallas y uno de enfriamiento; cuando se abre, una cortina baja sobre los conectores de la troncal. Una perilla en la repisa fija el tiempo límite."),
+      "A telephone switchboard on a base plate. Six operator positions at the keyshelf (THREADS) each have a cord: plugged into the lower row for work done in-house, or into the upper trunk row to call a supplier's exchange at the back. Lamps at the top show calls waiting. The trunk runs through a knife-switch circuit breaker (BREAKER) with a failure dial and a cooldown dial; when it opens, a shutter drops over the trunk jacks. A knob on the shelf sets the timeout.",
+      "Un conmutador telefónico sobre una placa base. Seis puestos de operador en la repisa de llaves (HILOS) tienen cada uno un cordón: conectado a la fila de abajo para el trabajo que se hace en casa, o a la fila troncal de arriba para llamar a la central de un proveedor al fondo. Las lámparas de arriba muestran las llamadas en espera. La troncal pasa por un interruptor de cuchilla (INTERRUPTOR) con un reloj de fallas y uno de enfriamiento; cuando se abre, una cortina baja sobre los conectores de la troncal. Una perilla en la repisa fija el tiempo límite."),
     body: [
       plate(),
       supplier(),
