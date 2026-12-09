@@ -166,6 +166,8 @@ function rank(cx, j) {
     const [x, y] = rankSlot(cx, s);
     out.push(`<g data-rankslot="${j}-${s}">${L(k.planOutline({ x: x - CAB.w / 2 - 0.5, y: y - CAB.d / 2 - 0.5, w: CAB.w + 1, d: CAB.d + 1, r: 0.4 }, 0.6, P, 2), { tone: "faint" })}</g>`);
   }
+  // the first rank says what every rank is: the hotel's connection pool
+  if (j === 0) out.push(faceText(P, [pad.x + 1, pad.y + pad.d + 4, 0], "POOL", { face: "top", size: 3, tone: "mid" }));
   return out.join("");
 }
 export const rankSlot = (cx, s) => [cx + RANK.dx + (s % RANK.cols) * RANK.sx, RANK.y + Math.floor(s / RANK.cols) * RANK.sy];
@@ -207,8 +209,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label:
-      t("A taxi rank model of connection pooling. Along the front, up to four hotels (app instances; the first is marked INSTANCE) each have a rank of parked cabs (its connection pool) and a queue of passengers (requests). A road runs from each hotel back to an airport terminal (the database, marked DATABASE). A cab at the terminal kerb is a query running; the board on the terminal front has one cell per connection the database allows, filled for every cab that exists. A booth at the end of each road registers new cabs, a lay-by holds cabs waiting on an outside call, and a fenced lot behind each hotel collects cabs that were never returned. A gauge on the roof shows how much slower each query runs.",
-        "Un modelo de pool de conexiones como una parada de taxis. Al frente, hasta cuatro hoteles (instancias de la app; el primero dice INSTANCIA) tienen cada uno una parada de taxis estacionados (su pool de conexiones) y una fila de pasajeros (solicitudes). Un camino va de cada hotel hasta una terminal de aeropuerto (la base de datos, que dice BASE DE DATOS). Un taxi en el frente de la terminal es una consulta corriendo; el tablero del frente de la terminal tiene una celda por cada conexión que permite la base de datos, llena por cada taxi que existe. Una caseta al final de cada camino registra los taxis nuevos, una bahía retiene taxis que esperan una llamada externa, y un estacionamiento cercado detrás de cada hotel junta los taxis que nunca se devolvieron. Un indicador en el techo muestra cuánto más lenta corre cada consulta."),
+      t("A taxi rank model of connection pooling. Along the front, up to four hotels (app instances; the first is marked INSTANCE) each have a rank of parked cabs (its connection pool; the first is marked POOL) and a queue of passengers (requests). A road runs from each hotel back to an airport terminal (the database, marked DATABASE). A cab at the terminal kerb is a query running; the board on the terminal front has one cell per connection the database allows, filled for every cab that exists. A booth at the end of each road registers new cabs, a lay-by holds cabs waiting on an outside call, and a fenced lot behind each hotel collects cabs that were never returned. A gauge on the roof shows how much slower each query runs.",
+        "Un modelo de pool de conexiones como una parada de taxis. Al frente, hasta cuatro hoteles (instancias de la app; el primero dice INSTANCIA) tienen cada uno una parada de taxis estacionados (su pool de conexiones; la primera dice POOL) y una fila de pasajeros (solicitudes). Un camino va de cada hotel hasta una terminal de aeropuerto (la base de datos, que dice BASE DE DATOS). Un taxi en el frente de la terminal es una consulta corriendo; el tablero del frente de la terminal tiene una celda por cada conexión que permite la base de datos, llena por cada taxi que existe. Una caseta al final de cada camino registra los taxis nuevos, una bahía retiene taxis que esperan una llamada externa, y un estacionamiento cercado detrás de cada hotel junta los taxis que nunca se devolvieron. Un indicador en el techo muestra cuánto más lenta corre cada consulta."),
     body: [
       basePlate(P, PLATE, { height: PLATE_H, foot: FOOT_H }),
       terminal(),
