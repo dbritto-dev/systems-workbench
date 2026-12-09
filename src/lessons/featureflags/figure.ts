@@ -2,7 +2,7 @@
 // A theatre lighting console. Four stages (app servers) already carry the new show (deployed, dark);
 // the console's faders decide who sees it. Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 
@@ -85,6 +85,7 @@ function stage(cx, i) {
   const deck = { x: cx - DECK.w / 2, y: DECK.y, w: DECK.w, d: DECK.d, r: 2 };
   out.push(S(k.slabOf(deck, 0, DECK.h, P, 3, 0.5), { tone: "mid" }));
   out.push(L(k.planOutline(k.insetPlan(deck, 2.5), DECK.h, P, 3), { tone: "faint" }));
+  if (i === 0) out.push(faceText(P, [deck.x + 3, DECK_FRONT, 1.2], t("SERVER", "SERVIDOR"), { size: 3, tone: "mid" }));
   out.push(S(k.slabOf({ x: deck.x, y: deck.y, w: deck.w, d: 4, r: 1 }, DECK.h, 38, P, 2, 0.5), { tone: "mid" }));
   out.push(L(k.faceRectY(P, deck.x + 4, deck.x + deck.w - 4, deck.y + 4, DECK.h + 6, DECK.h + 32), { tone: "faint" }));
   for (const px of [deck.x + 3, deck.x + deck.w - 3]) out.push(S(k.cylinder(px, TRUSS_Y, 1.4, DECK.h, 36, P, 14), { tone: "mid", crease: "none" }));
@@ -96,8 +97,8 @@ function stage(cx, i) {
   const [dx, dy] = [cx + DIAL.dx, DIAL.y];
   out.push(S(k.cylinder(dx, dy, DIAL.r, DECK.h, 2, P, 32), { tone: "hi", crease: "lo" }));
   out.push(L(k.ring(dx, dy, DIAL.r - 1, DIAL.z, P, 32), { tone: "lo" }));
-  const t = k.radialTicks(dx, dy, DIAL.r - 1.4, 12, 3, DIAL.z, [0.7, 1.4], P);
-  out.push(L(t.minor, { tone: "faint" }), L(t.major, { tone: "lo" }));
+  const ticks = k.radialTicks(dx, dy, DIAL.r - 1.4, 12, 3, DIAL.z, [0.7, 1.4], P);
+  out.push(L(ticks.minor, { tone: "faint" }), L(ticks.major, { tone: "lo" }));
   out.push(`<path class="iso-line" data-tone="hi" data-free="start" data-dial="${i}" d="" style="stroke-width:.9"/>`);
   // The cue card: this server's cached copy of the flag settings. The bar is the rollout it last fetched.
   const c = { x: cx + CARD.dx, y: CARD.y };
@@ -120,6 +121,7 @@ function desk() {
   out.push(S(k.slabOf(DESK, 0, DESK_TOP, P, 5, 0.8), { tone: "mid" }));
   out.push(L(k.planOutline(k.insetPlan(DESK, 4), DESK_TOP, P, 4), { tone: "faint" }));
   out.push(D(k.corners(DESK, 3).map(([x, y]) => at([x, y, DESK_TOP])), { size: 0.45 }));
+  out.push(faceText(P, [DESK.x + 6, DESK.y + DESK.d, 3.6], t("CONSOLE", "CONSOLA"), { size: 3, tone: "mid" }));
   // Rollout fader slot and its scale.
   out.push(L(k.planOutline({ x: FADER.x0 - 3, y: FADER.y - 1.6, w: FADER.x1 - FADER.x0 + 6, d: 3.2, r: 1.6 }, DESK_TOP, P, 3), { tone: "lo" }));
   const strip = { x: FADER.x0 - 4, y: FADER.y + 7, w: FADER.x1 - FADER.x0 + 8, d: 5, r: 0.8 };
@@ -159,7 +161,7 @@ export function buildFigure() {
   return k.figureSvg({
     width: WIDTH,
     height: HEIGHT,
-    label: t("A theatre lighting console on a base plate. At the back, four stages stand for four app servers; each already holds the new show, dark until the console says otherwise. Requests ride a rail from a turnstile to the stages. Each stage keeps a cue card, its cached copy of the console's settings, and a dial that shows when it next fetches them along its cable. At the front, a rollout fader, a random or sticky toggle, a targeting knob, a refresh knob, a guarded kill switch and a bank of ten flag faders.", "Una consola de iluminación de teatro sobre una base. Al fondo, cuatro escenarios representan cuatro servidores de la app; cada uno ya tiene el nuevo espectáculo, apagado hasta que la consola diga lo contrario. Las solicitudes viajan por un riel desde un torniquete hasta los escenarios. Cada escenario tiene una tarjeta de señales, su copia en caché de la configuración de la consola, y un dial que muestra cuándo vuelve a traerla por su cable. Al frente, un deslizador de lanzamiento, un selector aleatorio o fijo, una perilla de segmentación, una perilla de actualización, un kill switch con protección y un banco de diez deslizadores de flags."),
+    label: t("A theatre lighting console on a base plate. At the back, four stages stand for four app servers (the first is marked SERVER); each already holds the new show, dark until the console says otherwise. Requests ride a rail from a turnstile to the stages. Each stage keeps a cue card, its cached copy of the console's settings, and a dial that shows when it next fetches them along its cable. At the front, the console (CONSOLE): a rollout fader, a random or sticky toggle, a targeting knob, a refresh knob, a guarded kill switch and a bank of ten flag faders.", "Una consola de iluminación de teatro sobre una base. Al fondo, cuatro escenarios representan cuatro servidores de la app (el primero dice SERVIDOR); cada uno ya tiene el nuevo espectáculo, apagado hasta que la consola diga lo contrario. Las solicitudes viajan por un riel desde un torniquete hasta los escenarios. Cada escenario tiene una tarjeta de señales, su copia en caché de la configuración de la consola, y un dial que muestra cuándo vuelve a traerla por su cable. Al frente, la consola (CONSOLA): un deslizador de lanzamiento, un selector aleatorio o fijo, una perilla de segmentación, una perilla de actualización, un kill switch con protección y un banco de diez deslizadores de flags."),
     body: [
       plate(),
       cables(),
