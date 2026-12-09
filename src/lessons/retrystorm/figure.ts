@@ -3,7 +3,7 @@
 // a waiting garden whose distance from the line is the backoff delay, and a plaza where
 // regular clients spend their time between visits. Built with the Anatomy kit (MIT).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate } from "../../../workbench/parts.mjs";
+import { basePlate, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 
@@ -78,6 +78,7 @@ function garden() {
   out.push(L(ticks.minor, { tone: "lo" }), L(ticks.major, { tone: "mid" }));
   out.push(D([at([strip.x + 2.5, strip.y + 3.5, 0.6]), at([strip.x + strip.w - 2.5, strip.y + 3.5, 0.6])], { size: 0.45 }));
   out.push(k.faceTextSvg(k.topMatrix([-147, strip.y + 5.6], 0.6, P, "x"), "s", { size: 2.4, tone: "lo", anchor: "middle" }));
+  out.push(faceText(P, [-145, GARDEN_Y[0] + 8, 0], t("BACKOFF", "ESPERA"), { face: "top", size: 3, tone: "mid" }));
   // Garden bed outline.
   out.push(L(k.planOutline({ x: -150, y: GARDEN_Y[0], w: 156, d: GARDEN_Y[1] - GARDEN_Y[0] + 4, r: 4 }, 0, P), { tone: "faint" }));
   // Benches at 2, 4 and 8 seconds: a seat on two legs, long in y.
@@ -209,8 +210,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A ticket office on a base plate. At the back, a booth with three service windows and a load gauge on its roof marked at the office's capacity of three per second. In front, a serpentine line. To the left, a waiting garden with benches at 2, 4 and 8 seconds along a ruler: a client who retries with backoff waits at the distance of its delay. At the front left, a plaza where regular clients spend time between visits, and at the front right, a gate where a rush of visitors comes in.",
-      "Una taquilla sobre una placa base. Al fondo, una caseta con tres ventanillas de atención y un indicador de carga en el techo, marcado en la capacidad de la taquilla, tres por segundo. Al frente, una fila en zigzag. A la izquierda, un jardín de espera con bancas a 2, 4 y 8 segundos sobre una regla: un cliente que reintenta con espera exponencial espera a la distancia de su retraso. Adelante a la izquierda, una plaza donde los clientes habituales pasan el tiempo entre visitas, y adelante a la derecha, una entrada por donde llega una avalancha de visitantes.",
+      "A ticket office on a base plate. At the back, a booth with three service windows and a load gauge on its roof marked at the office's capacity of three per second. In front, a serpentine line. To the left, a waiting garden (BACKOFF) with benches at 2, 4 and 8 seconds along a ruler: a client who retries with backoff waits at the distance of its delay. At the front left, a plaza where regular clients spend time between visits, and at the front right, a gate where a rush of visitors comes in.",
+      "Una taquilla sobre una placa base. Al fondo, una caseta con tres ventanillas de atención y un indicador de carga en el techo, marcado en la capacidad de la taquilla, tres por segundo. Al frente, una fila en zigzag. A la izquierda, un jardín de espera (ESPERA) con bancas a 2, 4 y 8 segundos sobre una regla: un cliente que reintenta con espera exponencial espera a la distancia de su retraso. Adelante a la izquierda, una plaza donde los clientes habituales pasan el tiempo entre visitas, y adelante a la derecha, una entrada por donde llega una avalancha de visitantes.",
     ),
     body: [
       plate(),
