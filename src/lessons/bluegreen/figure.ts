@@ -3,7 +3,7 @@
 // all traffic to one side at once, with a shared records cabinet (the database) behind both.
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip, labelPlate, cabinet as drawerCabinet } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, cabinet as drawerCabinet, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 
@@ -172,7 +172,7 @@ export function buildFigure() {
   return k.figureSvg({
     width: WIDTH,
     height: HEIGHT,
-    label: t("Two identical press lines on one base plate, fed by a single infeed belt through a turntable gate. The gate's arm points at the live line; every request goes to that line, and the idle line is dimmed. The back line, engraved BLUE, is the version in production; the front line, engraved GREEN, is the new version. A records cabinet at the back right is the shared database, with a schema plate on its face. Each line has a cache tray, three presses, an outfeed tray and a reject bin.", "Dos líneas de prensas idénticas sobre una misma base, alimentadas por una sola banda de entrada a través de una compuerta giratoria. El brazo de la compuerta apunta a la línea en vivo; cada solicitud va a esa línea, y la línea inactiva se ve atenuada. La línea del fondo, grabada AZUL, es la versión en producción; la del frente, grabada VERDE, es la versión nueva. Un archivero de registros al fondo a la derecha es la base de datos compartida, con una placa de esquema en su frente. Cada línea tiene una bandeja de caché, tres prensas, una bandeja de salida y una caja de descarte."),
+    label: t("Two identical press lines on one base plate, fed by a single infeed belt through a turntable gate. The gate's arm points at the live line; every request goes to that line, and the idle line is dimmed. The back line, engraved BLUE, is the version in production; the front line, engraved GREEN, is the new version. A records cabinet at the back right (DATABASE) is the shared database, with a schema plate on its face. Each line has a cache tray, three presses, an outfeed tray and a reject bin.", "Dos líneas de prensas idénticas sobre una misma base, alimentadas por una sola banda de entrada a través de una compuerta giratoria. El brazo de la compuerta apunta a la línea en vivo; cada solicitud va a esa línea, y la línea inactiva se ve atenuada. La línea del fondo, grabada AZUL, es la versión en producción; la del frente, grabada VERDE, es la versión nueva. Un archivero de registros al fondo a la derecha (BASE DE DATOS) es la base de datos compartida, con una placa de esquema en su frente. Cada línea tiene una bandeja de caché, tres prensas, una bandeja de salida y una caja de descarte."),
     body: [
       plate(),
       // Each line's parts sit in a group the live code dims while that line is idle.
@@ -184,6 +184,7 @@ export function buildFigure() {
       pool("mid"),
       `<g data-arm>${gateArm(LANE_ANGLE.blue, false)}</g>`,
       cabinet(),
+      faceText(P, [CAB.x + 13, CAB.y + CAB.d - 3, CAB_H + 3], t("DATABASE", "BASE DE DATOS"), { face: "top", size: 3, tone: "mid" }),
       `<g data-line="green" data-idle="">${duct("green")}${lane("green")}${lineBase("green")}</g>`,
       lineName("green"),
       pool("green"),
