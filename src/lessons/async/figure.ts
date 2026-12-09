@@ -5,7 +5,7 @@
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy) on the workbench layer.
 import * as k from "../../../workbench/kit.mjs";
 import { t } from "../../../workbench/i18n.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { shorthand } from "../../lib/draw";
 
 export const WIDTH = 720;
@@ -132,6 +132,8 @@ function range() {
   const front = RANGE.y + RANGE.d, side = RANGE.x + RANGE.w;
   out.push(L(k.faceRectY(P, RANGE.x + 6, RANGE.x + RANGE.w - 6, front, 4, 9) + [[-96, -54], [-46, -4], [4, 12]].map(([a, b]) => k.faceRectX(P, side, a, b, 4, 9)).join(""), { tone: "lo" }));
   out.push(L([0, 1, 2, 3].map((i) => k.sideRing([BURNERS[i].x, front, 16], 1.8, "y", P, 14)).join(""), { tone: "mid" }));
+  // the kitchen is the slow dependency: named on its right side, above the vents
+  out.push(faceText(P, [side, front - 4, 11], t("DEPENDENCY", "DEPENDENCIA"), { face: "x", size: 3.4, tone: "mid" }));
   out.push(D([0, 1, 2, 3].map((i) => at([BURNERS[i].x, front, 16])), { size: 0.45, tone: "lo" }));
   out.push(L(k.planOutline(k.insetPlan(RANGE, 3), RANGE_H, P), { tone: "faint" }));
   out.push(L(BURNERS.map((b) => k.ring(b.x, b.y, 4.6, RANGE_H, P, 24) + k.ring(b.x, b.y, 2.3, RANGE_H, P, 16)).join(""), { tone: "lo" }));
@@ -161,6 +163,7 @@ function desk() {
   out.push(S(k.slabOf(DESK, 3, DESK_H - 5, P, 3, 0.6), { tone: "mid" }));
   out.push(S(k.slabOf(k.insetPlan(DESK, -1.5), DESK_H - 2, 2, P, 3, 0.6), { tone: "hi", crease: "lo" }));
   out.push(L(k.faceRectY(P, DESK.x + 6, DESK.x + DESK.w - 6, DESK.y + DESK.d, 6, 19), { tone: "lo" }));
+  out.push(faceText(P, [DESK.x + DESK.w / 2, DESK.y + DESK.d, 10.6], "CPU", { size: 3.4, tone: "mid", anchor: "middle" }));
   const [sx, sy] = [DESK.x + 15, DESK.y + 20];
   out.push(S(k.cylinder(sx, sy, 3.6, DESK_H, 1.4, P, 18), { tone: "mid" }));
   out.push(`<g data-pending>` + Array.from({ length: PENDING_SHOWN }, (_, i) => `<g data-p="${i}" data-off="">${ticketCard(sx, sy, DESK_H + 1.4 + i * 1.2)}</g>`).join("") + `</g>`);
@@ -210,8 +213,8 @@ export function buildFigure() {
   return k.figureSvg({
     width: WIDTH,
     height: HEIGHT,
-    label: t("A restaurant pass on a base plate. On the left, a permit board whose slots limit how many orders may be out at once, and an order desk with a spike of orders still to take. In the middle, the pass counter with a ticket rail and a service bell. On the right, a kitchen range with 32 burners and a tray of tickets waiting for a burner. In front, a tray of delivered plates and a bin of orders that timed out. Waiters move between the desk, the window at the pass and the bell.",
-      "El pase de un restaurante sobre una placa base. A la izquierda, un tablero de permisos cuyas ranuras limitan cuántos pedidos pueden estar en curso a la vez, y un mostrador de pedidos con un pincho de pedidos aún por tomar. Al centro, el mostrador del pase con un riel de comandas y una campana de servicio. A la derecha, una cocina con 32 quemadores y una bandeja de comandas que esperan quemador. Al frente, una bandeja de platos entregados y un cajón de descarte con los pedidos que expiraron. Los meseros se mueven entre el mostrador, la ventanilla del pase y la campana."),
+    label: t("A restaurant pass on a base plate. On the left, a permit board whose slots limit how many orders may be out at once, and an order desk (CPU) with a spike of orders still to take. In the middle, the pass counter with a ticket rail and a service bell. On the right, a kitchen range (DEPENDENCY) with 32 burners and a tray of tickets waiting for a burner. In front, a tray of delivered plates and a bin of orders that timed out. Waiters move between the desk, the window at the pass and the bell.",
+      "El pase de un restaurante sobre una placa base. A la izquierda, un tablero de permisos cuyas ranuras limitan cuántos pedidos pueden estar en curso a la vez, y un mostrador de pedidos (CPU) con un pincho de pedidos aún por tomar. Al centro, el mostrador del pase con un riel de comandas y una campana de servicio. A la derecha, una cocina (DEPENDENCIA) con 32 quemadores y una bandeja de comandas que esperan quemador. Al frente, una bandeja de platos entregados y un cajón de descarte con los pedidos que expiraron. Los meseros se mueven entre el mostrador, la ventanilla del pase y la campana."),
     body: [
       plate(), pass(), railFrame(), `<g data-rail-tickets>${railTickets()}</g>`, bell(), board(),
       `<g data-waiters>${waiters}</g>`,
