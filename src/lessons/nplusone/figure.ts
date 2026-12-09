@@ -5,7 +5,7 @@
 // aisle and back. A trip counter, a stopwatch and a data crate on the table read out the cost of the page.
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, faceText } from "../../../workbench/parts.mjs";
 import { digitPath, counterCells, digitsOf } from "../../../workbench/digits.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
@@ -131,6 +131,8 @@ function warehouse() {
   out.push(`<g data-lamp="on" style="display:none">${S(k.cylinder(fx - 6, -2, 3, WH.h + 1.4, 2.6, P, 20, 0.4), { tone: "hi", crease: "lo", lit: true })}</g>`);
   // The serving counter: a ledge across the hatch.
   out.push(S(k.slabOf({ x: fx, y: -15, w: 3, d: 30, r: 0.5 }, 13, 1.6, P, 2), { tone: "hi", crease: "lo" }));
+  // the warehouse is the database: named along its roof
+  out.push(faceText(P, [fx - WH.w + 4, front - 4, WH.h], t("DATABASE", "BASE DE DATOS"), { face: "top", along: "y", size: 3, tone: "mid" }));
   return out.join("");
 }
 
@@ -225,8 +227,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label:
-      t("A warehouse picker filling one page of orders. On the right, a packing table holds a ticket for each order on the page and a box on each ticket whose items have arrived, with a stopwatch, a crate that fills with the data fetched, and counters for queries and milliseconds on its front. A long aisle runs to a warehouse that stands at one of three distances: same host, another zone or another region. Each query is one trip down the aisle and back: out with a slip, back with a box.",
-        "Un preparador de pedidos llenando una página de pedidos. A la derecha, una mesa de empaque tiene un ticket por cada pedido de la página y una caja sobre cada ticket cuyos artículos ya llegaron, con un cronómetro, un cajón que se llena con los datos traídos y contadores de consultas y milisegundos en su frente. Un pasillo largo lleva a un almacén que está a una de tres distancias: mismo host, otra zona u otra región. Cada consulta es un viaje por el pasillo, de ida y vuelta: de ida con una nota, de vuelta con una caja."),
+      t("A warehouse picker filling one page of orders. On the right, a packing table (APP) holds a ticket for each order on the page and a box on each ticket whose items have arrived, with a stopwatch, a crate that fills with the data fetched, and counters for queries and milliseconds on its front. A long aisle runs to a warehouse (DATABASE) that stands at one of three distances: same host, another zone or another region. Each query is one trip down the aisle and back: out with a slip, back with a box.",
+        "Un preparador de pedidos llenando una página de pedidos. A la derecha, una mesa de empaque (APP) tiene un ticket por cada pedido de la página y una caja sobre cada ticket cuyos artículos ya llegaron, con un cronómetro, un cajón que se llena con los datos traídos y contadores de consultas y milisegundos en su frente. Un pasillo largo lleva a un almacén (BASE DE DATOS) que está a una de tres distancias: mismo host, otra zona u otra región. Cada consulta es un viaje por el pasillo, de ida y vuelta: de ida con una nota, de vuelta con una caja."),
     body: [
       plate(),
       aisle(),
@@ -234,6 +236,7 @@ export function buildFigure() {
       plaques(),
       `<g data-pickers></g>`,
       table(),
+      faceText(P, [TABLE.x + TABLE.w, FRONT - 4, 9], "APP", { face: "x", size: 3.4, tone: "mid" }),
     ],
   });
 }
