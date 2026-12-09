@@ -8,7 +8,7 @@
 //   Kept traces stand as cards in the archive drawer, whose front counts what was kept.
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, faceText } from "../../../workbench/parts.mjs";
 import { digitPath, counterCells, digitsOf } from "../../../workbench/digits.mjs";
 import { t, isT } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
@@ -230,14 +230,15 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A tally hall on a base plate. A service cabinet on the left sends a tally card up a belt at the back for every request; each distinct combination of label values owns one pigeonhole in a 12 by 8 tally wall, a series counter and a memory dial stand beside it, and cards with no hole left fall into an overflow bin. Along the front, each request's trace rides a second belt through a head gate, a buffer rack and a tail gate, each gate with a drop bin; traces that are kept stand as cards in an archive drawer. Error traces are lit.",
-      "Una sala de conteo sobre una placa base. A la izquierda, un gabinete de servicio manda por cada solicitud una tarjeta de conteo por una cinta al fondo; cada combinación distinta de valores de etiquetas tiene un casillero en una pared de conteo de 12 por 8, junto a ella hay un contador de series y un dial de memoria, y las tarjetas que ya no tienen casillero caen a un contenedor de desborde. Por delante, la traza de cada solicitud viaja en una segunda cinta por una compuerta head, un estante búfer y una compuerta tail, cada compuerta con un contenedor de descarte; las trazas guardadas quedan de pie como tarjetas en un cajón de archivo,. Las trazas de error están iluminadas.",
+      "A tally hall on a base plate. A service cabinet on the left (SERVICE) sends a tally card up a belt at the back for every request; each distinct combination of label values owns one pigeonhole in a 12 by 8 tally wall, a series counter and a memory dial stand beside it, and cards with no hole left fall into an overflow bin. Along the front, each request's trace rides a second belt through a head gate, a buffer rack and a tail gate, each gate with a drop bin; traces that are kept stand as cards in an archive drawer. Error traces are lit.",
+      "Una sala de conteo sobre una placa base. A la izquierda, un gabinete de servicio (SERVICIO) manda por cada solicitud una tarjeta de conteo por una cinta al fondo; cada combinación distinta de valores de etiquetas tiene un casillero en una pared de conteo de 12 por 8, junto a ella hay un contador de series y un dial de memoria, y las tarjetas que ya no tienen casillero caen a un contenedor de desborde. Por delante, la traza de cada solicitud viaja en una segunda cinta por una compuerta head, un estante búfer y una compuerta tail, cada compuerta con un contenedor de descarte; las trazas guardadas quedan de pie como tarjetas en un cajón de archivo,. Las trazas de error están iluminadas.",
     ),
     body: [
       plate(),
       wall(),
       board(),
       service(),
+      faceText(P, [APP.x + 1.5, APP.y + APP.d, 18], t("SERVICE", "SERVICIO"), { size: 3, tone: "mid" }),
       belt(MBELT, MBELT.y),
       overflowBin(),
       `<g data-mtokens></g>`,
