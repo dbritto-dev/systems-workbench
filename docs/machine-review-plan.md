@@ -24,7 +24,7 @@ look at the machine, name its parts, and see the idea happen.
 lesson's `page.ts`) it comes from. A legend part gets no new word when:
 
 - it is already identified by letters or numbers drawn on it (pubsub's stations A–E, ratelimit's
-  lanes A–C, hashring's bins A–F, loadbalancing's lane numbers, counter's branch letters);
+  lanes A–C, hashring's bins A–F, loadbalancing's counter numbers 1–5, counter's branch letters);
 - it is a moving token, not a part (eventloop's pucks, tiles, blocks and discs; cars, parcels,
   tickets);
 - it is ground, not a part (connpool's roads, lay-bys, lots and kerb);
@@ -74,8 +74,8 @@ the machines.
   parentheses after the part's name, in both languages: "the card rack (CACHE)", "el estante de
   fichas (CACHÉ)".
 - **Live code:** no `data-*` name a `live.ts` reads is renamed, removed, or moved out of its group.
-- **Commits:** one commit per machine and one for Phase 0; author `dbritto-dev
-  <dbritto.dev@gmail.com>`, committer `Claude <noreply@anthropic.com>`, pushed to `main`. This is
+- **Commits:** one commit per machine and one for Phase 0; author the repo owner (`dbritto-dev`),
+  committer `Claude <noreply@anthropic.com>`, pushed to `main`. This is
   the owner's instruction for this work; it is not written in the repo. Rollback is `git revert`
   of that commit.
 - **Security:** no runtime change; the only new dependency is `axe-core`, a dev dependency.
@@ -112,7 +112,7 @@ the machines.
 | hashring | Drum (raised: modulo) | MODULO | MÓDULO |
 | loadbalancing | Counters (raised: servers) | SERVERS | SERVIDORES |
 | loadbalancing | Lanes (flat: queues) | QUEUES | COLAS |
-| pagination | Folder shelf, under the folders the live code inserts (raised) | ROWS | FILAS |
+| pagination | Folder rail (`folderRail()`, a kit `track`), under the folders the live code inserts (raised) | ROWS | FILAS |
 | parallelism | Workbenches (raised: cores) | CORES | NÚCLEOS |
 | parallelism | Packing station (flat: the serial part) | SERIAL | SERIAL |
 | probes | Inspector's board (raised) | HEALTH | SALUD |
@@ -153,9 +153,9 @@ new word is listed by `check:words` as cut.
 | Machine | Problem | Change | Files | Judged by |
 | --- | --- | --- | --- | --- |
 | kafkalog | Each track's lag board stands on its gantry in front of the track behind, covering its cars | Lay each lag board flat on its gantry's top beam (`face: "top"`), still inside its `data-bookmark` group | `kafkalog/figure.ts` | Three `pnpm shot` frames with `waitMs` 2000, 5000 and 9000: no car number hidden by a lag board. `live.ts` and the legend ("upper board = lag") stay valid. |
-| renderpath | Tags, tubes, dials and walker crowd one strip | `RACK.y` −8 in `renderpath/shapes.ts`; `PLATE.y` −116 → −124 and `PLATE.d` 98 → 106 | `renderpath/shapes.ts`, `renderpath/figure.ts` | No tube label listed as cut by a standing part; `text-size` passes |
+| renderpath | Tags, tubes, dials and walker crowd one strip | `RACK.y` −110 → −118 in `renderpath/shapes.ts`; `PLATE.y` −116 → −124 and `PLATE.d` 98 → 106 | `renderpath/shapes.ts`, `renderpath/figure.ts` | No tube label listed as cut by a standing part; `text-size` passes |
 | swr | Keys, cards, gauges and counters crowd each column | `COL_W` 40 → 44 (columns +16 in x); `PLATE.w` 306 → 322, growing toward +x | `swr/figure.ts` | Every key ends at least 2 units before its counter; `text-size` passes |
-| hedging | Rail bars cross PASS/PASE on the pass's side face | Move the word to a `plaque` on the pass's top: `x` −98, `y` −12, `w` 18, `d` 6, `along: "x"`, at the machine's caption size; clear of the dial (y −47.5 to −28.5) and the tray (y 14 to 54) | `hedging/figure.ts` | The word is never crossed in three frames |
+| hedging | Rail bars cross PASS/PASE on the pass's side face | Move the word to a `plaque` on the pass's top: `x` −98, `y` −12, `w` 18, `d` 6, `along: "x"`, at the machine's caption size; clear of the dial and its base ring (y −49.3 to −26.7) and the tray (y 14 to 54) | `hedging/figure.ts` | The word is never crossed in three frames |
 
 Per machine, one commit, with steps 2 to 5 of Phase 1. If a change fails its check, that machine
 stops and is reported; the plan is revised before anything else is tried there.
