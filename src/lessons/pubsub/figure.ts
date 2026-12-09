@@ -5,7 +5,7 @@
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
 import { t } from "../../../workbench/i18n.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import * as G from "../../../workbench/vendor-anatomy/kit/lathe.mjs";
 import { tubePieces, tubeSvg } from "../../../workbench/vendor-anatomy/kit/tube.mjs";
 import { shorthand } from "../../lib/draw";
@@ -67,6 +67,8 @@ function plate() {
     basePlate(P, PLATE, { height: PLATE_H, foot: FOOT_H }),
     rulerStrip(P, { x: -40, y: 62, w: 190, d: 7, r: 1 }),
     labelPlate(P, { x: -100, y: 55, w: 40, d: 16, r: 1.5 }, [[-94, 59.5, 22], [-94, 63, 30], [-94, 66.5, 16]]),
+    // the hub is the broker: named on the plate in front of it
+    faceText(P, [HUB[0], HUB[1] + HUB_R + 8, 0], "BROKER", { face: "top", size: 3, tone: "mid", anchor: "middle" }),
   ];
   // Mounting pads: where a station and its tray sit. Visible when a station is not installed.
   for (const cx of STATION_X) {
@@ -94,6 +96,8 @@ function pressFront() {
   for (const [x, y] of byDepth(COLUMNS.slice(2))) out.push(S(k.cylinder(x, y, 2, BED_Z, CROWN_Z - BED_Z, P, 16), { tone: "mid", crease: "none" }));
   out.push(S(k.slabOf({ ...PRESS, r: 3 }, CROWN_Z, 4, P, 4, 0.6), { tone: "mid" }));
   out.push(D(COLUMNS.map(([x, y]) => at([x, y, CROWN_Z + 4])), { size: 0.45 }));
+  // the press is the publisher: named on the crown's front edge, in front of the screw wheel
+  out.push(faceText(P, [PRESS.x + 2.5, PRESS.y + PRESS.d - 2.4, CROWN_Z + 4], t("PUBLISHER", "PUBLICADOR"), { face: "top", size: 3, tone: "mid" }));
   const [cx, cy] = [PRESS.x + PRESS.w / 2, PRESS.y + PRESS.d / 2];
   out.push(S(k.cylinder(cx, cy, 4.5, CROWN_Z + 4, 3, P, 24), { tone: "mid" }));
   out.push(S(k.cylinder(cx, cy, 2.2, CROWN_Z + 7, 8, P, 16), { tone: "mid", crease: "none" }));
@@ -215,8 +219,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A pneumatic dispatch office on a base plate. A screw press at the back prints one message at a time and sends it down a single tube into a round distribution hub. The hub fires one copy down every connected tube at the same moment, to up to five stamping stations. Each copy lands in its station's own tray, and each station takes cards from its tray at its own pace and stamps them to acknowledge them; cards it has not reached yet pile up in its tray. While a station without a durable subscription is away, its tray is gone and its copies fall into a discard bin.",
-      "Una oficina de despacho neumático sobre una placa base. Una prensa de tornillo al fondo imprime un mensaje a la vez y lo manda por un solo tubo a un distribuidor redondo. El distribuidor dispara una copia por cada tubo conectado al mismo tiempo, hacia hasta cinco estaciones de sellado. Cada copia cae en la bandeja de su estación, y cada estación toma tarjetas de su bandeja a su propio ritmo y las sella para confirmarlas; las que todavía no alcanza se apilan en su bandeja. Mientras una estación sin suscripción duradera está desconectada, su bandeja desaparece y sus copias caen al descarte."),
+      "A pneumatic dispatch office on a base plate. A screw press at the back (PUBLISHER) prints one message at a time and sends it down a single tube into a round distribution hub (BROKER). The hub fires one copy down every connected tube at the same moment, to up to five stamping stations. Each copy lands in its station's own tray, and each station takes cards from its tray at its own pace and stamps them to acknowledge them; cards it has not reached yet pile up in its tray. While a station without a durable subscription is away, its tray is gone and its copies fall into a discard bin.",
+      "Una oficina de despacho neumático sobre una placa base. Una prensa de tornillo al fondo (PUBLICADOR) imprime un mensaje a la vez y lo manda por un solo tubo a un distribuidor redondo (BROKER). El distribuidor dispara una copia por cada tubo conectado al mismo tiempo, hacia hasta cinco estaciones de sellado. Cada copia cae en la bandeja de su estación, y cada estación toma tarjetas de su bandeja a su propio ritmo y las sella para confirmarlas; las que todavía no alcanza se apilan en su bandeja. Mientras una estación sin suscripción duradera está desconectada, su bandeja desaparece y sus copias caen al descarte."),
     body: [
       plate(),
       pressBack(),
