@@ -4,7 +4,7 @@
 // which the live code shares. Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
 import { t } from "../../../workbench/i18n.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { shorthand } from "../../lib/draw";
 import { TOP, KNOB_R, KNOB_TOP, RAIL, RAIL_TOP, PASS_TOP, PLATE_AT, movingParts } from "./parts";
 
@@ -66,6 +66,10 @@ function stove() {
     out.push(L(k.ring(x, y, 18, TOP, P, 48) + k.ring(x, y, 11, TOP, P, 36) + k.ring(x, y, 4, TOP, P, 18), { tone: "lo" }));
     out.push(L([0, 1, 2, 3, 4, 5].map((i) => { const a = (i / 6) * Math.PI * 2; return k.lineOnTop([x + Math.cos(a) * 4, y + Math.sin(a) * 4], [x + Math.cos(a) * 11, y + Math.sin(a) * 11], TOP, P); }).join(""), { tone: "faint" }));
   }
+  // The pans are the tasks: named along the burner field's left margin. The knobs are their timers: named on the
+  // strip in front of them.
+  out.push(faceText(P, [STOVE.x + 8.4, 2, TOP], t("TASKS", "TAREAS"), { face: "top", along: "y", size: 3, tone: "mid" }));
+  out.push(faceText(P, [STOVE.x + 6, STOVE.y + STOVE.d - 3, TOP], t("TIMERS", "TEMPORIZADORES"), { face: "top", size: 3, tone: "mid" }));
   return out.join("");
 }
 
@@ -137,8 +141,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A range with eight burners and a single stirring head on a gantry behind it. Pans sit on the burners; a pan with its lid on is simmering and needs nobody, a pan with an order ticket up is waiting for the cook. The head travels from pan to pan and stirs one at a time; plates pile up on the pass as dishes are served.",
-      "Una cocina con ocho quemadores y un solo cabezal mezclador en un pórtico detrás. Las sartenes están sobre los quemadores; una sartén con tapa está a fuego lento y no necesita a nadie, una sartén con comanda espera al cocinero. El cabezal viaja de sartén en sartén y revuelve una a la vez; los platos se apilan en el pase a medida que se sirven."),
+      "A range with eight burners and a single stirring head on a gantry behind it. Pans (TASKS) sit on the burners, each with a simmer-timer knob (TIMERS) in front; a pan with its lid on is simmering and needs nobody, a pan with an order ticket up is waiting for the cook. The head travels from pan to pan and stirs one at a time; plates pile up on the pass as dishes are served.",
+      "Una cocina con ocho quemadores y un solo cabezal mezclador en un pórtico detrás. Las sartenes (TAREAS) están sobre los quemadores, cada una con una perilla de fuego lento (TEMPORIZADORES) al frente; una sartén con tapa está a fuego lento y no necesita a nadie, una sartén con comanda espera al cocinero. El cabezal viaja de sartén en sartén y revuelve una a la vez; los platos se apilan en el pase a medida que se sirven."),
     body: [plate(), gantryBack(), stove(), knobs(), back, front, pass(), `<g data-plates>${plateStack(0)}</g>`, `<g data-rig>${rigSvg(PARK[0], PARK[1], PAN_TOP + 24, false)}</g>`],
   });
 }
