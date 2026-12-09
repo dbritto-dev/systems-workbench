@@ -187,3 +187,23 @@ message (it is short: the axe run on these lessons reported no violation at `ebc
   stay readable; moving them changes the figure's scale and the caret in `live.ts`. decisions —
   the gate arm, when lowered, crosses PARSER's first letter; moving the pivot moves the slip's
   stop (`live.ts:238`).
+
+## 9. As built
+
+Phases 0–2 are done (commits `2fa2d58` to `369862b`). Where the build differs from §5 and §6:
+
+- **Words dropped:** connpool's POOL (the cabs are moving tokens) and SETUP (a booth is 6 units
+  wide); rolling's READY (the flag base is a 1.8-unit disc, and the flag plate moves). The legend
+  still names these.
+- **Words changed:** concurrency TIMERS / TEMPORIZADORES (the legend's Spanish); hashring
+  ANILLO DE HASH; probes SHARED WAREHOUSE / ALMACÉN COMPARTIDO on the warehouse roof, the legend's
+  own word; featureflags SERVER, parallelism CORE and connpool INSTANCE are singular, on the first
+  instance only.
+- **Placements:** pubsub's PUBLISHER is on the press crown (in front of the press, the hub hid
+  it); pagination's ROWS is in front of the rail's old end (the carriage parks at the new end);
+  rolling's INSTANCE is on the plate in front of the feed rail; probes' HEALTH is beside the first
+  inspector (the kiosk hid the spot in front of the board).
+- **kafkalog:** the lag boards lie on the gantry tops as planned. The lower, offset boards still
+  stand over the tracks and can hide a car number on the track behind; moving them is open.
+- **swr:** keys and IN USE counters no longer overlap, but ['user', 1] ends about one unit from
+  its counter, not two.
