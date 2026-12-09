@@ -4,7 +4,7 @@
 // A scoreboard on the back wall counts waiting customers, duplicate orders and stale loaves served.
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip, labelPlate, ticketRail } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, ticketRail, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 
@@ -200,9 +200,9 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A bakery on a base plate. At the back stand an oven with four shelves and a load gauge, a ticket rail where numbered order tickets wait for a shelf, and a scoreboard counting waiting customers, duplicate orders and stale loaves served. In front is a display case of six numbered trays, each with an expiry dial. When a tray's loaf expires, customers who wanted it stand in front of the case and orders go to the oven; without coalescing every customer sends an order, so the oven and ticket rail fill with duplicates of the same tray.",
-      "Una panadería sobre una placa base. Al fondo hay un horno con cuatro repisas y un indicador de carga, un riel donde los tickets de pedido numerados esperan una repisa, y un marcador que cuenta clientes esperando, pedidos duplicados y panes viejos servidos. Al frente hay una vitrina con seis bandejas numeradas, cada una con un dial de vencimiento. Cuando el pan de una bandeja vence, los clientes que lo querían se paran frente a la vitrina y los pedidos van al horno; sin agrupar pedidos, cada cliente manda el suyo, así que el horno y el riel se llenan de duplicados de la misma bandeja."),
-    body: [plate(), board(), oven(), rail(), displayCase(), `<g data-customers>${customers()}</g>`],
+      "A bakery on a base plate. At the back stand an oven (DATABASE) with four shelves and a load gauge, a ticket rail where numbered order tickets wait for a shelf, and a scoreboard counting waiting customers, duplicate orders and stale loaves served. In front is a display case (CACHE) of six numbered trays, each with an expiry dial. When a tray's loaf expires, customers who wanted it stand in front of the case and orders go to the oven; without coalescing every customer sends an order, so the oven and ticket rail fill with duplicates of the same tray.",
+      "Una panadería sobre una placa base. Al fondo hay un horno (BASE DE DATOS) con cuatro repisas y un indicador de carga, un riel donde los tickets de pedido numerados esperan una repisa, y un marcador que cuenta clientes esperando, pedidos duplicados y panes viejos servidos. Al frente hay una vitrina (CACHÉ) con seis bandejas numeradas, cada una con un dial de vencimiento. Cuando el pan de una bandeja vence, los clientes que lo querían se paran frente a la vitrina y los pedidos van al horno; sin agrupar pedidos, cada cliente manda el suyo, así que el horno y el riel se llenan de duplicados de la misma bandeja."),
+    body: [plate(), board(), oven(), faceText(P, [OVEN.x + 3, OVEN_FRONT - 3, OVEN_H], t("DATABASE", "BASE DE DATOS"), { face: "top", size: 3, tone: "mid" }), rail(), displayCase(), faceText(P, [CASE.x + CASE.w, CASE_FRONT - 3, 5], t("CACHE", "CACHÉ"), { face: "x", size: 3, tone: "mid" }), `<g data-customers>${customers()}</g>`],
   });
 }
 
