@@ -124,12 +124,14 @@ function gate(instance) {
   out.push(pillar(front - 6));
   const beam = { x: GATE.x - 2, y: back - 2, w: GATE.w + 4, d: front - back + 4, r: 2 };
   out.push(S(k.slabOf(beam, 22, 8, P, 4, 0.6), { tone: "mid" }));
+  // the coin tubes on the beam are the token bucket
+  out.push(faceText(P, [beam.x + beam.w / 2, beam.y + beam.d, 23.6], t("BUCKET", "CUBETA"), { size: 3, tone: "mid", anchor: "middle" }));
   out.push(D([[beam.x + 3, beam.y + 3], [beam.x + beam.w - 3, beam.y + 3], [beam.x + 3, beam.y + beam.d - 3], [beam.x + beam.w - 3, beam.y + beam.d - 3]].map(([x, y]) => at([x, y, 30])), { size: 0.45 }));
   // Window dial at the front end of the beam.
   const dial = [GATE.x + GATE.w / 2, front - 1];
   out.push(S(k.cylinder(dial[0], dial[1], 4.2, 30, 2.4, P, 32, 0.3), { tone: "hi", crease: "lo" }));
-  const t = k.radialTicks(dial[0], dial[1], 3.5, 12, 3, 32.4, [0.6, 1.2], P);
-  out.push(L(t.minor, { tone: "lo" }), L(t.major, { tone: "mid" }));
+  const ticks = k.radialTicks(dial[0], dial[1], 3.5, 12, 3, 32.4, [0.6, 1.2], P);
+  out.push(L(ticks.minor, { tone: "lo" }), L(ticks.major, { tone: "mid" }));
   out.push(`<path data-dial="${instance}" class="iso-line" data-tone="hi" data-free="end" d=""/>`);
   // Tubes: one shared tube, or one per lane.
   const cx = GATE.x + GATE.w / 2;
@@ -161,8 +163,8 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A ticket dispenser on a base plate. Three client senders on the left, lettered A, B and C, push tickets along lanes under a gate, which carries a dial for the fixed window. On the gate stand coin tubes holding tokens, refilled one at a time by a dropper. A ticket that finds a token lifts the flap and rides on to the served tray; a ticket that finds the tube empty is sent back to its client. With two app instances, a second, identical machine at the front stands for the second instance, with its own tubes.",
-      "Un dispensador de boletos sobre una placa base. Tres emisores de clientes a la izquierda, con las letras A, B y C, empujan boletos por carriles bajo una compuerta, que lleva un dial para la ventana fija. Sobre la compuerta hay tubos de monedas con tokens, que un dosificador recarga de uno en uno. Un boleto que encuentra un token levanta la aleta y sigue hasta la bandeja de atendidos; un boleto que encuentra el tubo vacío vuelve a su cliente. Con dos instancias de la app, una segunda máquina idéntica, adelante, representa la segunda instancia, con sus propios tubos.",
+      "A ticket dispenser on a base plate. Three client senders on the left, lettered A, B and C, push tickets along lanes under a gate, which carries a dial for the fixed window. On the gate, marked BUCKET, stand coin tubes holding tokens, refilled one at a time by a dropper. A ticket that finds a token lifts the flap and rides on to the served tray; a ticket that finds the tube empty is sent back to its client. With two app instances, a second, identical machine at the front stands for the second instance, with its own tubes.",
+      "Un dispensador de boletos sobre una placa base. Tres emisores de clientes a la izquierda, con las letras A, B y C, empujan boletos por carriles bajo una compuerta, que lleva un dial para la ventana fija. Sobre la compuerta, marcada CUBETA, hay tubos de monedas con tokens, que un dosificador recarga de uno en uno. Un boleto que encuentra un token levanta la aleta y sigue hasta la bandeja de atendidos; un boleto que encuentra el tubo vacío vuelve a su cliente. Con dos instancias de la app, una segunda máquina idéntica, adelante, representa la segunda instancia, con sus propios tubos.",
     ),
     body: [group(0), group(1)],
   }).replace(`viewBox="${VIEW_ALL}"`, `viewBox="${VIEW_ONE}"`);
