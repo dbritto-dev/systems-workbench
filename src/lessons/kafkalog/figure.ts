@@ -4,7 +4,7 @@
 // cabins at the front; a cable runs from each cabin to the bookmark post (committed offset) on every track it owns.
 // Built with the Anatomy kit (MIT, github.com/wheresryan22/anatomy).
 import * as k from "../../../workbench/kit.mjs";
-import { basePlate, rulerStrip, labelPlate } from "../../../workbench/parts.mjs";
+import { basePlate, rulerStrip, labelPlate, faceText } from "../../../workbench/parts.mjs";
 import { t } from "../../../workbench/i18n.mjs";
 import { shorthand } from "../../lib/draw";
 
@@ -161,18 +161,21 @@ export function buildFigure() {
     width: WIDTH,
     height: HEIGHT,
     label: t(
-      "A rail yard on a base plate. Up to four parallel tracks are the partitions of a topic. At the right, a loading dock and a transfer table couple each new numbered car (a record) to the near end of one track, pushing the older cars back towards an archive shed at the left, where they are kept. Along the front stand up to six reading cabins: the consumers of one group. An overhead wire runs from each cabin's mast to the bookmark gantry on every track it owns; the front board on the gantry's top shows the committed offset and the back board the track's lag, the cars between the bookmark and the newest car. Every car carries its offset on a number plate; the car being read lights up.",
-      "Un patio de maniobras sobre una placa base. Hasta cuatro vías paralelas son las particiones de un topic. A la derecha, un muelle de carga y un carro transbordador enganchan cada vagón nuevo numerado (un registro) al extremo cercano de una vía, empujando los vagones más viejos hacia un cobertizo de archivo a la izquierda, donde se guardan. Al frente hay hasta seis cabinas de lectura: los consumidores de un grupo. Un cable aéreo va del mástil de cada cabina al pórtico del marcador en cada vía que le pertenece; el tablero delantero en el tope del pórtico muestra el offset confirmado y el trasero, el lag de la vía: los vagones entre el marcador y el más nuevo. Cada vagón lleva su offset en una placa numerada; el vagón que se está leyendo se ilumina."),
+      "A rail yard on a base plate. Up to four parallel tracks are the partitions of a topic. At the right, a loading dock (PRODUCER) and a transfer table couple each new numbered car (a record) to the near end of one track, pushing the older cars back towards an archive shed at the left (ARCHIVE), where they are kept. Along the front stand up to six reading cabins: the consumers of one group (CONSUMERS). An overhead wire runs from each cabin's mast to the bookmark gantry on every track it owns; the front board on the gantry's top shows the committed offset and the back board the track's lag, the cars between the bookmark and the newest car. Every car carries its offset on a number plate; the car being read lights up.",
+      "Un patio de maniobras sobre una placa base. Hasta cuatro vías paralelas son las particiones de un topic. A la derecha, un muelle de carga (PRODUCTOR) y un carro transbordador enganchan cada vagón nuevo numerado (un registro) al extremo cercano de una vía, empujando los vagones más viejos hacia un cobertizo de archivo a la izquierda (ARCHIVO), donde se guardan. Al frente hay hasta seis cabinas de lectura: los consumidores de un grupo (CONSUMIDORES). Un cable aéreo va del mástil de cada cabina al pórtico del marcador en cada vía que le pertenece; el tablero delantero en el tope del pórtico muestra el offset confirmado y el trasero, el lag de la vía: los vagones entre el marcador y el más nuevo. Cada vagón lleva su offset en una placa numerada; el vagón que se está leyendo se ilumina."),
     body: [
       plate(),
       pads(),
       traverserRails(),
       shed(),
+      faceText(P, [SHED.x + 3, SHED.y + SHED.d - 3, SHED_H], t("ARCHIVE", "ARCHIVO"), { face: "top", size: 3, tone: "mid" }),
       ...TRACK_Y.map((y, i) => track(y, i)),
       traverserTable(),
       `<g data-incoming></g>`,
       dock(),
+      faceText(P, [DOCK.x + 3, DOCK.y + DOCK.d - 3, DOCK_H], t("PRODUCER", "PRODUCTOR"), { face: "top", size: 3, tone: "mid" }),
       CABIN_X.map((_, i) => cabin(i)).join(""),
+      faceText(P, [CABIN_X[0] - CABIN.w / 2, CABIN.y + CABIN.d + 7, 0], t("CONSUMERS", "CONSUMIDORES"), { face: "top", size: 3, tone: "mid" }),
       `<g data-cables></g>`,
     ],
   });
